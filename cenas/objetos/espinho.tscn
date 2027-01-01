@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/perigo.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/espinho.png" id="spr_espinho"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(16, 6)
+
+[node name="Espinho" type="Area2D"]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -9)
+texture = ExtResource("spr_espinho")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("forma")

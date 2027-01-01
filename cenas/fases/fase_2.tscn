@@ -1,0 +1,216 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://cenas/objetos/estrela.tscn" id="estrela_v18"]
+[ext_resource type="Script" path="res://scripts/fase.gd" id="1_nqipo"]
+[ext_resource type="PackedScene" path="res://cenas/ui/fundo_ceu.tscn" id="2_k1jux"]
+[ext_resource type="TileSet" path="res://recursos/tileset.tres" id="3_es2x7"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/placa.tscn" id="4_p0lkj"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/plataforma_movel.tscn" id="5_qvlxj"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/alavanca.tscn" id="6_diu5k"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/peca_nave.tscn" id="7_q4jbx"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/botao_pressao.tscn" id="8_3s1xt"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/portao.tscn" id="9_2uedj"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/bandeira.tscn" id="10_t3k43"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/agua.tscn" id="11_5u5ky"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/agua_funda.tscn" id="12_l63ah"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/caixa.tscn" id="13_etsck"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/porta_saida.tscn" id="14_x1kyc"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/pipo.tscn" id="15_ox6cn"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/glinda.tscn" id="16_qip74"]
+[ext_resource type="Script" path="res://scripts/camera_dupla.gd" id="17_tlsfk"]
+[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="18_4s60w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o3cmn"]
+size = Vector2(18, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stmah"]
+size = Vector2(18, 576)
+
+[node name="Fase2" type="Node2D"]
+script = ExtResource("1_nqipo")
+nome_fase = "Fase 2 - Um ajuda o outro"
+licao = "Às vezes eu ajudo, às vezes sou ajudado. Esperar a vez do amigo também é cooperar!"
+dica_inicial = "Dica: um pode subir na cabeça do outro. É a escadinha!"
+tamanho_em_tiles = Vector2i(78, 20)
+
+[node name="FundoCeu" parent="." instance=ExtResource("2_k1jux")]
+
+[node name="Decoracao" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAA8AJQAAAAAAAAAIAA8AIQAAAAAAAAATAAsAJAAAAAAAAAAXAAsAJAAAAAAAAAAaAA8AIQAAAAAAAAAgAA8AJQAAAAAAAAArAA8AJAAAAAAAAAA0AA8AIQAAAAAAAABCAA8AIQAAAAAAAABFAA8AJAAAAAAAAABMAA8AJAAAAAAAAAA=")
+tile_set = ExtResource("3_es2x7")
+collision_enabled = false
+
+[node name="Terreno" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAABAADQAAAAAAAAAAABEAGQAAAAAAAAAAABIAGQAAAAAAAAAAABMAGQAAAAAAAAABABAADgAAAAAAAAABABEAGgAAAAAAAAABABIAGgAAAAAAAAABABMAGgAAAAAAAAACABAADgAAAAAAAAACABEAGgAAAAAAAAACABIAGgAAAAAAAAACABMAGgAAAAAAAAADABAADgAAAAAAAAADABEAGgAAAAAAAAADABIAGgAAAAAAAAADABMAGgAAAAAAAAAEABAADgAAAAAAAAAEABEAGgAAAAAAAAAEABIAGgAAAAAAAAAEABMAGgAAAAAAAAAFABAADgAAAAAAAAAFABEAGgAAAAAAAAAFABIAGgAAAAAAAAAFABMAGgAAAAAAAAAGABAADgAAAAAAAAAGABEAGgAAAAAAAAAGABIAGgAAAAAAAAAGABMAGgAAAAAAAAAHABAADgAAAAAAAAAHABEAGgAAAAAAAAAHABIAGgAAAAAAAAAHABMAGgAAAAAAAAAIABAADgAAAAAAAAAIABEAGgAAAAAAAAAIABIAGgAAAAAAAAAIABMAGgAAAAAAAAAJABAADwAAAAAAAAAJABEAGgAAAAAAAAAJABIAGgAAAAAAAAAJABMAGgAAAAAAAAAKABEADgAAAAAAAAAKABIAGgAAAAAAAAAKABMAGgAAAAAAAAALABEADgAAAAAAAAALABIAGgAAAAAAAAALABMAGgAAAAAAAAAMAAwADQAAAAAAAAAMAA0AGQAAAAAAAAAMAA4AGQAAAAAAAAAMAA8AGQAAAAAAAAAMABAAGQAAAAAAAAAMABEAGgAAAAAAAAAMABIAGgAAAAAAAAAMABMAGgAAAAAAAAANAAwADgAAAAAAAAANAA0AGgAAAAAAAAANAA4AGgAAAAAAAAANAA8AGgAAAAAAAAANABAAGgAAAAAAAAANABEAGgAAAAAAAAANABIAGgAAAAAAAAANABMAGgAAAAAAAAAOAAwADgAAAAAAAAAOAA0AGgAAAAAAAAAOAA4AGgAAAAAAAAAOAA8AGgAAAAAAAAAOABAAGgAAAAAAAAAOABEAGgAAAAAAAAAOABIAGgAAAAAAAAAOABMAGgAAAAAAAAAPAAwADgAAAAAAAAAPAA0AGgAAAAAAAAAPAA4AGgAAAAAAAAAPAA8AGgAAAAAAAAAPABAAGgAAAAAAAAAPABEAGgAAAAAAAAAPABIAGgAAAAAAAAAPABMAGgAAAAAAAAAQAAwADgAAAAAAAAAQAA0AGgAAAAAAAAAQAA4AGgAAAAAAAAAQAA8AGgAAAAAAAAAQABAAGgAAAAAAAAAQABEAGgAAAAAAAAAQABIAGgAAAAAAAAAQABMAGgAAAAAAAAARAAwADgAAAAAAAAARAA0AGgAAAAAAAAARAA4AGgAAAAAAAAARAA8AGgAAAAAAAAARABAAGgAAAAAAAAARABEAGgAAAAAAAAARABIAGgAAAAAAAAARABMAGgAAAAAAAAASAAwADgAAAAAAAAASAA0AGgAAAAAAAAASAA4AGgAAAAAAAAASAA8AGgAAAAAAAAASABAAGgAAAAAAAAASABEAGgAAAAAAAAASABIAGgAAAAAAAAASABMAGgAAAAAAAAATAAwADgAAAAAAAAATAA0AGgAAAAAAAAATAA4AGgAAAAAAAAATAA8AGgAAAAAAAAATABAAGgAAAAAAAAATABEAGgAAAAAAAAATABIAGgAAAAAAAAATABMAGgAAAAAAAAAUAAwADgAAAAAAAAAUAA0AGgAAAAAAAAAUAA4AGgAAAAAAAAAUAA8AGgAAAAAAAAAUABAAGgAAAAAAAAAUABEAGgAAAAAAAAAUABIAGgAAAAAAAAAUABMAGgAAAAAAAAAVAAwADgAAAAAAAAAVAA0AGgAAAAAAAAAVAA4AGgAAAAAAAAAVAA8AGgAAAAAAAAAVABAAGgAAAAAAAAAVABEAGgAAAAAAAAAVABIAGgAAAAAAAAAVABMAGgAAAAAAAAAWAAwADgAAAAAAAAAWAA0AGgAAAAAAAAAWAA4AGgAAAAAAAAAWAA8AGgAAAAAAAAAWABAAGgAAAAAAAAAWABEAGgAAAAAAAAAWABIAGgAAAAAAAAAWABMAGgAAAAAAAAAXAAwADgAAAAAAAAAXAA0AGgAAAAAAAAAXAA4AGgAAAAAAAAAXAA8AGgAAAAAAAAAXABAAGgAAAAAAAAAXABEAGgAAAAAAAAAXABIAGgAAAAAAAAAXABMAGgAAAAAAAAAYAAwADwAAAAAAAAAYAA0AGwAAAAAAAAAYAA4AGwAAAAAAAAAYAA8AGwAAAAAAAAAYABAAGgAAAAAAAAAYABEAGgAAAAAAAAAYABIAGgAAAAAAAAAYABMAGgAAAAAAAAAZABAADgAAAAAAAAAZABEAGgAAAAAAAAAZABIAGgAAAAAAAAAZABMAGgAAAAAAAAAaABAADgAAAAAAAAAaABEAGgAAAAAAAAAaABIAGgAAAAAAAAAaABMAGgAAAAAAAAAbABAADgAAAAAAAAAbABEAGgAAAAAAAAAbABIAGgAAAAAAAAAbABMAGgAAAAAAAAAcABAADgAAAAAAAAAcABEAGgAAAAAAAAAcABIAGgAAAAAAAAAcABMAGgAAAAAAAAAdABAADgAAAAAAAAAdABEAGgAAAAAAAAAdABIAGgAAAAAAAAAdABMAGgAAAAAAAAAeABAADgAAAAAAAAAeABEAGgAAAAAAAAAeABIAGgAAAAAAAAAeABMAGgAAAAAAAAAfABAADgAAAAAAAAAfABEAGgAAAAAAAAAfABIAGgAAAAAAAAAfABMAGgAAAAAAAAAgABAADgAAAAAAAAAgABEAGgAAAAAAAAAgABIAGgAAAAAAAAAgABMAGgAAAAAAAAAhABAADgAAAAAAAAAhABEAGgAAAAAAAAAhABIAGgAAAAAAAAAhABMAGgAAAAAAAAAiAAAADAAAAAAAAAAiAAEAGAAAAAAAAAAiAAIAGAAAAAAAAAAiAAMAGAAAAAAAAAAiAAQAGAAAAAAAAAAiAAUAGAAAAAAAAAAiAAYAGAAAAAAAAAAiAAcAGAAAAAAAAAAiAAgAGAAAAAAAAAAiAAkAGAAAAAAAAAAiAAoAGAAAAAAAAAAiAAsAGAAAAAAAAAAiAAwAHAAAAAAAAAAiABAADgAAAAAAAAAiABEAGgAAAAAAAAAiABIAGgAAAAAAAAAiABMAGgAAAAAAAAAjABAADgAAAAAAAAAjABEAGgAAAAAAAAAjABIAGgAAAAAAAAAjABMAGgAAAAAAAAAkABAADgAAAAAAAAAkABEAGgAAAAAAAAAkABIAGgAAAAAAAAAkABMAGgAAAAAAAAAlABAADgAAAAAAAAAlABEAGgAAAAAAAAAlABIAGgAAAAAAAAAlABMAGgAAAAAAAAAmABAADgAAAAAAAAAmABEAGgAAAAAAAAAmABIAGgAAAAAAAAAmABMAGgAAAAAAAAAnABAADgAAAAAAAAAnABEAGgAAAAAAAAAnABIAGgAAAAAAAAAnABMAGgAAAAAAAAAoABAADgAAAAAAAAAoABEAGgAAAAAAAAAoABIAGgAAAAAAAAAoABMAGgAAAAAAAAApABAADgAAAAAAAAApABEAGgAAAAAAAAApABIAGgAAAAAAAAApABMAGgAAAAAAAAAqABAADgAAAAAAAAAqABEAGgAAAAAAAAAqABIAGgAAAAAAAAAqABMAGgAAAAAAAAArABAADgAAAAAAAAArABEAGgAAAAAAAAArABIAGgAAAAAAAAArABMAGgAAAAAAAAAsABAADgAAAAAAAAAsABEAGgAAAAAAAAAsABIAGgAAAAAAAAAsABMAGgAAAAAAAAAtABAADwAAAAAAAAAtABEAGwAAAAAAAAAtABIAGgAAAAAAAAAtABMAGgAAAAAAAAAuABIADgAAAAAAAAAuABMAGgAAAAAAAAAvABIADgAAAAAAAAAvABMAGgAAAAAAAAAwAA8AIAAAAAAAAAAwABIADgAAAAAAAAAwABMAGgAAAAAAAAAxABIADgAAAAAAAAAxABMAGgAAAAAAAAAyABIADgAAAAAAAAAyABMAGgAAAAAAAAAzABAADQAAAAAAAAAzABEAGQAAAAAAAAAzABIAGgAAAAAAAAAzABMAGgAAAAAAAAA0ABAADgAAAAAAAAA0ABEAGgAAAAAAAAA0ABIAGgAAAAAAAAA0ABMAGgAAAAAAAAA1ABAADgAAAAAAAAA1ABEAGgAAAAAAAAA1ABIAGgAAAAAAAAA1ABMAGgAAAAAAAAA2ABAADgAAAAAAAAA2ABEAGgAAAAAAAAA2ABIAGgAAAAAAAAA2ABMAGgAAAAAAAAA3ABAADgAAAAAAAAA3ABEAGgAAAAAAAAA3ABIAGgAAAAAAAAA3ABMAGgAAAAAAAAA4AAAADQAAAAAAAAA4AAEAGQAAAAAAAAA4AAIAGQAAAAAAAAA4AAMAGQAAAAAAAAA4AAQAGQAAAAAAAAA4AAUAGQAAAAAAAAA4AAYAGQAAAAAAAAA4AAcAGQAAAAAAAAA4AAgAGQAAAAAAAAA4AAkAGQAAAAAAAAA4AAoAGQAAAAAAAAA4AAsAGQAAAAAAAAA4AAwAGQAAAAAAAAA4AA0AHQAAAAAAAAA4ABAADgAAAAAAAAA4ABEAGgAAAAAAAAA4ABIAGgAAAAAAAAA4ABMAGgAAAAAAAAA5AAAADgAAAAAAAAA5AAEAGgAAAAAAAAA5AAIAGgAAAAAAAAA5AAMAGgAAAAAAAAA5AAQAGgAAAAAAAAA5AAUAGgAAAAAAAAA5AAYAGgAAAAAAAAA5AAcAGgAAAAAAAAA5AAgAGgAAAAAAAAA5AAkAGgAAAAAAAAA5AAoAGgAAAAAAAAA5AAsAGgAAAAAAAAA5AAwAGgAAAAAAAAA5AA0AHgAAAAAAAAA5ABAADgAAAAAAAAA5ABEAGgAAAAAAAAA5ABIAGgAAAAAAAAA5ABMAGgAAAAAAAAA6AAAADgAAAAAAAAA6AAEAGgAAAAAAAAA6AAIAGgAAAAAAAAA6AAMAGgAAAAAAAAA6AAQAGgAAAAAAAAA6AAUAGgAAAAAAAAA6AAYAGgAAAAAAAAA6AAcAGgAAAAAAAAA6AAgAGgAAAAAAAAA6AAkAGgAAAAAAAAA6AAoAGgAAAAAAAAA6AAsAGgAAAAAAAAA6AAwAGgAAAAAAAAA6AA0AHgAAAAAAAAA6ABAADgAAAAAAAAA6ABEAGgAAAAAAAAA6ABIAGgAAAAAAAAA6ABMAGgAAAAAAAAA7AAAADgAAAAAAAAA7AAEAGgAAAAAAAAA7AAIAGgAAAAAAAAA7AAMAGgAAAAAAAAA7AAQAGgAAAAAAAAA7AAUAGgAAAAAAAAA7AAYAGgAAAAAAAAA7AAcAGgAAAAAAAAA7AAgAGgAAAAAAAAA7AAkAGgAAAAAAAAA7AAoAGgAAAAAAAAA7AAsAGgAAAAAAAAA7AAwAGgAAAAAAAAA7AA0AHgAAAAAAAAA7ABAADgAAAAAAAAA7ABEAGgAAAAAAAAA7ABIAGgAAAAAAAAA7ABMAGgAAAAAAAAA8AAAADgAAAAAAAAA8AAEAGgAAAAAAAAA8AAIAGgAAAAAAAAA8AAMAGgAAAAAAAAA8AAQAGgAAAAAAAAA8AAUAGgAAAAAAAAA8AAYAGgAAAAAAAAA8AAcAGgAAAAAAAAA8AAgAGgAAAAAAAAA8AAkAGgAAAAAAAAA8AAoAGgAAAAAAAAA8AAsAGgAAAAAAAAA8AAwAGgAAAAAAAAA8AA0AHgAAAAAAAAA8ABAADgAAAAAAAAA8ABEAGgAAAAAAAAA8ABIAGgAAAAAAAAA8ABMAGgAAAAAAAAA9AAAADgAAAAAAAAA9AAEAGgAAAAAAAAA9AAIAGgAAAAAAAAA9AAMAGgAAAAAAAAA9AAQAGgAAAAAAAAA9AAUAGgAAAAAAAAA9AAYAGgAAAAAAAAA9AAcAGgAAAAAAAAA9AAgAGgAAAAAAAAA9AAkAGgAAAAAAAAA9AAoAGgAAAAAAAAA9AAsAGgAAAAAAAAA9AAwAGgAAAAAAAAA9AA0AHgAAAAAAAAA9ABAADgAAAAAAAAA9ABEAGgAAAAAAAAA9ABIAGgAAAAAAAAA9ABMAGgAAAAAAAAA+AAAADwAAAAAAAAA+AAEAGwAAAAAAAAA+AAIAGwAAAAAAAAA+AAMAGwAAAAAAAAA+AAQAGwAAAAAAAAA+AAUAGwAAAAAAAAA+AAYAGwAAAAAAAAA+AAcAGwAAAAAAAAA+AAgAGwAAAAAAAAA+AAkAGwAAAAAAAAA+AAoAGwAAAAAAAAA+AAsAGwAAAAAAAAA+AAwAGwAAAAAAAAA+AA0AHwAAAAAAAAA+ABAADgAAAAAAAAA+ABEAGgAAAAAAAAA+ABIAGgAAAAAAAAA+ABMAGgAAAAAAAAA/ABAADwAAAAAAAAA/ABEAGgAAAAAAAAA/ABIAGgAAAAAAAAA/ABMAGgAAAAAAAABAABEADgAAAAAAAABAABIAGgAAAAAAAABAABMAGgAAAAAAAABBABAADQAAAAAAAABBABEAGgAAAAAAAABBABIAGgAAAAAAAABBABMAGgAAAAAAAABCABAADgAAAAAAAABCABEAGgAAAAAAAABCABIAGgAAAAAAAABCABMAGgAAAAAAAABDABAADgAAAAAAAABDABEAGgAAAAAAAABDABIAGgAAAAAAAABDABMAGgAAAAAAAABEABAADgAAAAAAAABEABEAGgAAAAAAAABEABIAGgAAAAAAAABEABMAGgAAAAAAAABFABAADgAAAAAAAABFABEAGgAAAAAAAABFABIAGgAAAAAAAABFABMAGgAAAAAAAABGABAADgAAAAAAAABGABEAGgAAAAAAAABGABIAGgAAAAAAAABGABMAGgAAAAAAAABHABAADgAAAAAAAABHABEAGgAAAAAAAABHABIAGgAAAAAAAABHABMAGgAAAAAAAABIABAADgAAAAAAAABIABEAGgAAAAAAAABIABIAGgAAAAAAAABIABMAGgAAAAAAAABJABAADgAAAAAAAABJABEAGgAAAAAAAABJABIAGgAAAAAAAABJABMAGgAAAAAAAABKABAADgAAAAAAAABKABEAGgAAAAAAAABKABIAGgAAAAAAAABKABMAGgAAAAAAAABLABAADgAAAAAAAABLABEAGgAAAAAAAABLABIAGgAAAAAAAABLABMAGgAAAAAAAABMABAADgAAAAAAAABMABEAGgAAAAAAAABMABIAGgAAAAAAAABMABMAGgAAAAAAAABNABAADwAAAAAAAABNABEAGwAAAAAAAABNABIAGwAAAAAAAABNABMAGwAAAAAAAAA=")
+tile_set = ExtResource("3_es2x7")
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Esquerda" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-9, 72)
+shape = SubResource("RectangleShape2D_o3cmn")
+
+[node name="Direita" type="CollisionShape2D" parent="Limites"]
+position = Vector2(1413, 72)
+shape = SubResource("RectangleShape2D_stmah")
+
+[node name="Objetos" type="Node2D" parent="."]
+
+[node name="Placa" parent="Objetos" instance=ExtResource("4_p0lkj")]
+position = Vector2(135, 288)
+ilustracao = "escadinha"
+texto = "Escadinha! A Glinda fica parada e o Pipo sobe na cabeça dela para chegar lá em cima."
+
+[node name="PlataformaMovel" parent="Objetos" instance=ExtResource("5_qvlxj")]
+position = Vector2(180, 288)
+canal = 2
+velocidade = 50.0
+
+[node name="Alavanca" parent="Objetos" instance=ExtResource("6_diu5k")]
+position = Vector2(243, 216)
+
+[node name="Placa2" parent="Objetos" instance=ExtResource("4_p0lkj")]
+position = Vector2(297, 216)
+ilustracao = "alavanca_elevador"
+texto = "Pipo, aperte S na alavanca laranja: o elevador sobe e leva a Glinda!"
+
+[node name="PecaNave" parent="Objetos" instance=ExtResource("7_q4jbx")]
+position = Vector2(369, 99)
+
+[node name="Placa3" parent="Objetos" instance=ExtResource("4_p0lkj")]
+position = Vector2(495, 288)
+ilustracao = "revezar_botoes"
+texto = "Botões azuis abrem o portão azul. Um segura o botão enquanto o outro passa. Depois, trocam!"
+
+[node name="BotaoPressao" parent="Objetos" instance=ExtResource("8_3s1xt")]
+position = Vector2(549, 288)
+
+[node name="Portao" parent="Objetos" instance=ExtResource("9_2uedj")]
+position = Vector2(621, 288)
+
+[node name="BotaoPressao2" parent="Objetos" instance=ExtResource("8_3s1xt")]
+position = Vector2(693, 288)
+
+[node name="Bandeira" parent="Objetos" instance=ExtResource("10_t3k43")]
+position = Vector2(747, 288)
+
+[node name="Agua" parent="Objetos" instance=ExtResource("11_5u5ky")]
+position = Vector2(837, 306)
+
+[node name="Agua2" parent="Objetos" instance=ExtResource("12_l63ah")]
+position = Vector2(837, 324)
+
+[node name="Agua3" parent="Objetos" instance=ExtResource("11_5u5ky")]
+position = Vector2(855, 306)
+
+[node name="Agua4" parent="Objetos" instance=ExtResource("12_l63ah")]
+position = Vector2(855, 324)
+
+[node name="Agua5" parent="Objetos" instance=ExtResource("11_5u5ky")]
+position = Vector2(873, 306)
+
+[node name="Agua6" parent="Objetos" instance=ExtResource("12_l63ah")]
+position = Vector2(873, 324)
+
+[node name="Agua7" parent="Objetos" instance=ExtResource("11_5u5ky")]
+position = Vector2(891, 306)
+
+[node name="Agua8" parent="Objetos" instance=ExtResource("12_l63ah")]
+position = Vector2(891, 324)
+
+[node name="Agua9" parent="Objetos" instance=ExtResource("11_5u5ky")]
+position = Vector2(909, 306)
+
+[node name="Agua10" parent="Objetos" instance=ExtResource("12_l63ah")]
+position = Vector2(909, 324)
+
+[node name="Caixa" parent="Objetos" instance=ExtResource("13_etsck")]
+position = Vector2(1035, 288)
+
+[node name="PortaSaida" parent="Objetos" instance=ExtResource("14_x1kyc")]
+position = Vector2(1341, 288)
+
+[node name="Estrela" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(45, 276)
+
+[node name="Estrela2" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(99, 276)
+
+[node name="Estrela3" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(153, 276)
+
+[node name="Estrela4" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(243, 204)
+
+[node name="Estrela5" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(297, 204)
+
+[node name="Estrela6" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(351, 204)
+
+[node name="Estrela7" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(405, 204)
+
+[node name="Estrela8" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(477, 276)
+
+[node name="Estrela9" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(531, 276)
+
+[node name="Estrela10" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(585, 276)
+
+[node name="Estrela11" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(657, 276)
+
+[node name="Estrela12" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(711, 276)
+
+[node name="Estrela13" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(765, 276)
+
+[node name="Estrela14" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(837, 256)
+
+[node name="Estrela15" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(855, 244)
+
+[node name="Estrela16" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(891, 244)
+
+[node name="Estrela17" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(909, 256)
+
+[node name="Estrela18" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(945, 276)
+
+[node name="Estrela19" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1053, 276)
+
+[node name="Estrela20" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1107, 276)
+
+[node name="Estrela21" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1179, 276)
+
+[node name="Estrela22" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1233, 276)
+
+[node name="Estrela23" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1287, 276)
+
+[node name="Estrela24" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1341, 276)
+
+[node name="Jogadores" type="Node2D" parent="."]
+
+[node name="Pipo" parent="Jogadores" instance=ExtResource("15_ox6cn")]
+position = Vector2(63, 288)
+
+[node name="Glinda" parent="Jogadores" instance=ExtResource("16_qip74")]
+position = Vector2(99, 288)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("17_tlsfk")
+
+[node name="HUD" parent="." instance=ExtResource("18_4s60w")]

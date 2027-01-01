@@ -1,0 +1,171 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://cenas/objetos/estrela.tscn" id="estrela_v18"]
+[ext_resource type="Script" path="res://scripts/fase.gd" id="1_cmryj"]
+[ext_resource type="PackedScene" path="res://cenas/ui/fundo_ceu.tscn" id="2_ccst1"]
+[ext_resource type="TileSet" path="res://recursos/tileset.tres" id="3_ngcvt"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/placa.tscn" id="4_tlb67"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/peca_nave.tscn" id="5_bwq14"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/portao.tscn" id="6_4kven"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/botao_pressao.tscn" id="7_67mrs"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/caixa.tscn" id="8_7xunx"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/bandeira.tscn" id="9_or7bi"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/espinho.tscn" id="10_8yewv"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/porta_saida.tscn" id="11_r2oe3"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/pipo.tscn" id="12_to5lh"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/glinda.tscn" id="13_l1ox7"]
+[ext_resource type="Script" path="res://scripts/camera_dupla.gd" id="14_vrovv"]
+[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="15_fnmlc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u6w7b"]
+size = Vector2(18, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dy1sv"]
+size = Vector2(18, 576)
+
+[node name="Fase1" type="Node2D"]
+script = ExtResource("1_cmryj")
+nome_fase = "Fase 1 - Cada um tem um talento"
+licao = "Cada amigo tem um jeito especial. O Pipo pula alto e a Glinda é forte. Quando juntamos nossos talentos, tudo fica mais fácil!"
+dica_inicial = "Pipo usa W A S D. Glinda usa as setas. Achem a peça da nave e cheguem JUNTOS à porta!"
+tamanho_em_tiles = Vector2i(68, 20)
+
+[node name="FundoCeu" parent="." instance=ExtResource("2_ccst1")]
+
+[node name="Decoracao" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAA8AIgAAAAAAAAAGAA8AIgAAAAAAAAAMAA8AIQAAAAAAAAAWAA8AIQAAAAAAAAAdAA8AJQAAAAAAAAAhAA0AIQAAAAAAAAApAA0AJQAAAAAAAAAtAA8AJQAAAAAAAAA3AA8AIQAAAAAAAAA8AA8AJQAAAAAAAABCAA8AIgAAAAAAAAA=")
+tile_set = ExtResource("3_ngcvt")
+collision_enabled = false
+
+[node name="Terreno" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAABAABQAAAAAAAAAAABEAGQAAAAAAAAAAABIAGQAAAAAAAAAAABMAGQAAAAAAAAABABAABgAAAAAAAAABABEAGgAAAAAAAAABABIAGgAAAAAAAAABABMAGgAAAAAAAAACABAABgAAAAAAAAACABEAGgAAAAAAAAACABIAGgAAAAAAAAACABMAGgAAAAAAAAADABAABgAAAAAAAAADABEAGgAAAAAAAAADABIAGgAAAAAAAAADABMAGgAAAAAAAAAEABAABgAAAAAAAAAEABEAGgAAAAAAAAAEABIAGgAAAAAAAAAEABMAGgAAAAAAAAAFABAABgAAAAAAAAAFABEAGgAAAAAAAAAFABIAGgAAAAAAAAAFABMAGgAAAAAAAAAGABAABgAAAAAAAAAGABEAGgAAAAAAAAAGABIAGgAAAAAAAAAGABMAGgAAAAAAAAAHABAABgAAAAAAAAAHABEAGgAAAAAAAAAHABIAGgAAAAAAAAAHABMAGgAAAAAAAAAIABAABgAAAAAAAAAIABEAGgAAAAAAAAAIABIAGgAAAAAAAAAIABMAGgAAAAAAAAAJABAABgAAAAAAAAAJABEAGgAAAAAAAAAJABIAGgAAAAAAAAAJABMAGgAAAAAAAAAKABAABgAAAAAAAAAKABEAGgAAAAAAAAAKABIAGgAAAAAAAAAKABMAGgAAAAAAAAALABAABgAAAAAAAAALABEAGgAAAAAAAAALABIAGgAAAAAAAAALABMAGgAAAAAAAAAMABAABgAAAAAAAAAMABEAGgAAAAAAAAAMABIAGgAAAAAAAAAMABMAGgAAAAAAAAANABAABgAAAAAAAAANABEAGgAAAAAAAAANABIAGgAAAAAAAAANABMAGgAAAAAAAAAOABAABgAAAAAAAAAOABEAGgAAAAAAAAAOABIAGgAAAAAAAAAOABMAGgAAAAAAAAAPABAABgAAAAAAAAAPABEAGgAAAAAAAAAPABIAGgAAAAAAAAAPABMAGgAAAAAAAAAQABAABgAAAAAAAAAQABEAGgAAAAAAAAAQABIAGgAAAAAAAAAQABMAGgAAAAAAAAARABAABgAAAAAAAAARABEAGgAAAAAAAAARABIAGgAAAAAAAAARABMAGgAAAAAAAAASABAABgAAAAAAAAASABEAGgAAAAAAAAASABIAGgAAAAAAAAASABMAGgAAAAAAAAATABAABgAAAAAAAAATABEAGgAAAAAAAAATABIAGgAAAAAAAAATABMAGgAAAAAAAAAUABAABgAAAAAAAAAUABEAGgAAAAAAAAAUABIAGgAAAAAAAAAUABMAGgAAAAAAAAAVABAABgAAAAAAAAAVABEAGgAAAAAAAAAVABIAGgAAAAAAAAAVABMAGgAAAAAAAAAWABAABgAAAAAAAAAWABEAGgAAAAAAAAAWABIAGgAAAAAAAAAWABMAGgAAAAAAAAAXABAABgAAAAAAAAAXABEAGgAAAAAAAAAXABIAGgAAAAAAAAAXABMAGgAAAAAAAAAYABAABgAAAAAAAAAYABEAGgAAAAAAAAAYABIAGgAAAAAAAAAYABMAGgAAAAAAAAAZABAABgAAAAAAAAAZABEAGgAAAAAAAAAZABIAGgAAAAAAAAAZABMAGgAAAAAAAAAaABAABgAAAAAAAAAaABEAGgAAAAAAAAAaABIAGgAAAAAAAAAaABMAGgAAAAAAAAAbABAABgAAAAAAAAAbABEAGgAAAAAAAAAbABIAGgAAAAAAAAAbABMAGgAAAAAAAAAcABAABgAAAAAAAAAcABEAGgAAAAAAAAAcABIAGgAAAAAAAAAcABMAGgAAAAAAAAAdABAABgAAAAAAAAAdABEAGgAAAAAAAAAdABIAGgAAAAAAAAAdABMAGgAAAAAAAAAeABAABgAAAAAAAAAeABEAGgAAAAAAAAAeABIAGgAAAAAAAAAeABMAGgAAAAAAAAAfAA4ABQAAAAAAAAAfAA8AGQAAAAAAAAAfABAAGgAAAAAAAAAfABEAGgAAAAAAAAAfABIAGgAAAAAAAAAfABMAGgAAAAAAAAAgAA4ABgAAAAAAAAAgAA8AGgAAAAAAAAAgABAAGgAAAAAAAAAgABEAGgAAAAAAAAAgABIAGgAAAAAAAAAgABMAGgAAAAAAAAAhAA4ABgAAAAAAAAAhAA8AGgAAAAAAAAAhABAAGgAAAAAAAAAhABEAGgAAAAAAAAAhABIAGgAAAAAAAAAhABMAGgAAAAAAAAAiAA4ABgAAAAAAAAAiAA8AGgAAAAAAAAAiABAAGgAAAAAAAAAiABEAGgAAAAAAAAAiABIAGgAAAAAAAAAiABMAGgAAAAAAAAAjAA4ABgAAAAAAAAAjAA8AGgAAAAAAAAAjABAAGgAAAAAAAAAjABEAGgAAAAAAAAAjABIAGgAAAAAAAAAjABMAGgAAAAAAAAAkAA4ABgAAAAAAAAAkAA8AGgAAAAAAAAAkABAAGgAAAAAAAAAkABEAGgAAAAAAAAAkABIAGgAAAAAAAAAkABMAGgAAAAAAAAAlAA4ABgAAAAAAAAAlAA8AGgAAAAAAAAAlABAAGgAAAAAAAAAlABEAGgAAAAAAAAAlABIAGgAAAAAAAAAlABMAGgAAAAAAAAAmAA4ABgAAAAAAAAAmAA8AGgAAAAAAAAAmABAAGgAAAAAAAAAmABEAGgAAAAAAAAAmABIAGgAAAAAAAAAmABMAGgAAAAAAAAAnAA4ABgAAAAAAAAAnAA8AGgAAAAAAAAAnABAAGgAAAAAAAAAnABEAGgAAAAAAAAAnABIAGgAAAAAAAAAnABMAGgAAAAAAAAAoAA4ABgAAAAAAAAAoAA8AGgAAAAAAAAAoABAAGgAAAAAAAAAoABEAGgAAAAAAAAAoABIAGgAAAAAAAAAoABMAGgAAAAAAAAApAA4ABgAAAAAAAAApAA8AGgAAAAAAAAApABAAGgAAAAAAAAApABEAGgAAAAAAAAApABIAGgAAAAAAAAApABMAGgAAAAAAAAAqAA4ABgAAAAAAAAAqAA8AGgAAAAAAAAAqABAAGgAAAAAAAAAqABEAGgAAAAAAAAAqABIAGgAAAAAAAAAqABMAGgAAAAAAAAArAA4ABgAAAAAAAAArAA8AGgAAAAAAAAArABAAGgAAAAAAAAArABEAGgAAAAAAAAArABIAGgAAAAAAAAArABMAGgAAAAAAAAAsAA4ABwAAAAAAAAAsAA8AGwAAAAAAAAAsABAAGgAAAAAAAAAsABEAGgAAAAAAAAAsABIAGgAAAAAAAAAsABMAGgAAAAAAAAAtABAABgAAAAAAAAAtABEAGgAAAAAAAAAtABIAGgAAAAAAAAAtABMAGgAAAAAAAAAuABAABgAAAAAAAAAuABEAGgAAAAAAAAAuABIAGgAAAAAAAAAuABMAGgAAAAAAAAAvABAABgAAAAAAAAAvABEAGgAAAAAAAAAvABIAGgAAAAAAAAAvABMAGgAAAAAAAAAwABAABgAAAAAAAAAwABEAGgAAAAAAAAAwABIAGgAAAAAAAAAwABMAGgAAAAAAAAAxABAABgAAAAAAAAAxABEAGgAAAAAAAAAxABIAGgAAAAAAAAAxABMAGgAAAAAAAAAyABAABgAAAAAAAAAyABEAGgAAAAAAAAAyABIAGgAAAAAAAAAyABMAGgAAAAAAAAAzABAABwAAAAAAAAAzABEAGwAAAAAAAAAzABIAGwAAAAAAAAAzABMAGgAAAAAAAAA0ABMABgAAAAAAAAA1ABMABgAAAAAAAAA2ABAABQAAAAAAAAA2ABEAGQAAAAAAAAA2ABIAGQAAAAAAAAA2ABMAGgAAAAAAAAA3ABAABgAAAAAAAAA3ABEAGgAAAAAAAAA3ABIAGgAAAAAAAAA3ABMAGgAAAAAAAAA4AA4AIAAAAAAAAAA4ABAABgAAAAAAAAA4ABEAGgAAAAAAAAA4ABIAGgAAAAAAAAA4ABMAGgAAAAAAAAA5AA4AIAAAAAAAAAA5ABAABgAAAAAAAAA5ABEAGgAAAAAAAAA5ABIAGgAAAAAAAAA5ABMAGgAAAAAAAAA6AA4AIAAAAAAAAAA6ABAABgAAAAAAAAA6ABEAGgAAAAAAAAA6ABIAGgAAAAAAAAA6ABMAGgAAAAAAAAA7ABAABgAAAAAAAAA7ABEAGgAAAAAAAAA7ABIAGgAAAAAAAAA7ABMAGgAAAAAAAAA8ABAABgAAAAAAAAA8ABEAGgAAAAAAAAA8ABIAGgAAAAAAAAA8ABMAGgAAAAAAAAA9ABAABgAAAAAAAAA9ABEAGgAAAAAAAAA9ABIAGgAAAAAAAAA9ABMAGgAAAAAAAAA+ABAABgAAAAAAAAA+ABEAGgAAAAAAAAA+ABIAGgAAAAAAAAA+ABMAGgAAAAAAAAA/ABAABgAAAAAAAAA/ABEAGgAAAAAAAAA/ABIAGgAAAAAAAAA/ABMAGgAAAAAAAABAABAABgAAAAAAAABAABEAGgAAAAAAAABAABIAGgAAAAAAAABAABMAGgAAAAAAAABBABAABgAAAAAAAABBABEAGgAAAAAAAABBABIAGgAAAAAAAABBABMAGgAAAAAAAABCABAABgAAAAAAAABCABEAGgAAAAAAAABCABIAGgAAAAAAAABCABMAGgAAAAAAAABDABAABwAAAAAAAABDABEAGwAAAAAAAABDABIAGwAAAAAAAABDABMAGwAAAAAAAAA=")
+tile_set = ExtResource("3_ngcvt")
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Esquerda" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-9, 72)
+shape = SubResource("RectangleShape2D_u6w7b")
+
+[node name="Direita" type="CollisionShape2D" parent="Limites"]
+position = Vector2(1233, 72)
+shape = SubResource("RectangleShape2D_dy1sv")
+
+[node name="Objetos" type="Node2D" parent="."]
+
+[node name="Placa2" parent="Objetos" instance=ExtResource("4_tlb67")]
+position = Vector2(261, 288)
+ilustracao = "pular_portao"
+texto = "Pipo, pule o portão azul e pise no botão azul. Ele abre o portão para a Glinda!"
+
+[node name="Portao" parent="Objetos" instance=ExtResource("6_4kven")]
+position = Vector2(315, 288)
+
+[node name="BotaoPressao" parent="Objetos" instance=ExtResource("7_67mrs")]
+position = Vector2(369, 288)
+
+[node name="Placa3" parent="Objetos" instance=ExtResource("4_tlb67")]
+position = Vector2(423, 288)
+ilustracao = "glinda_empurra"
+texto = "Só a Glinda consegue empurrar a caixa. Usem a caixa como degrau!"
+
+[node name="Caixa" parent="Objetos" instance=ExtResource("8_7xunx")]
+position = Vector2(477, 288)
+
+[node name="Placa4" parent="Objetos" instance=ExtResource("4_tlb67")]
+position = Vector2(657, 252)
+ilustracao = "escadinha_peca"
+texto = "Desafio: o Pipo sobe na cabeça da Glinda para pegar a peça da nave lá no alto!"
+
+[node name="PecaNave" parent="Objetos" instance=ExtResource("5_bwq14")]
+position = Vector2(693, 135)
+
+[node name="Bandeira" parent="Objetos" instance=ExtResource("9_or7bi")]
+position = Vector2(855, 288)
+
+[node name="Espinho" parent="Objetos" instance=ExtResource("10_8yewv")]
+position = Vector2(945, 342)
+
+[node name="Espinho2" parent="Objetos" instance=ExtResource("10_8yewv")]
+position = Vector2(963, 342)
+
+[node name="Placa6" parent="Objetos" instance=ExtResource("4_tlb67")]
+position = Vector2(1107, 288)
+ilustracao = "porta_juntos"
+texto = "A porta só abre quando os DOIS chegam juntos!"
+
+[node name="PortaSaida" parent="Objetos" instance=ExtResource("11_r2oe3")]
+position = Vector2(1161, 288)
+
+[node name="Estrela" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(81, 276)
+
+[node name="Estrela2" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(135, 276)
+
+[node name="Estrela3" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(189, 276)
+
+[node name="Estrela4" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(243, 276)
+
+[node name="Estrela5" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(351, 276)
+
+[node name="Estrela6" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(405, 276)
+
+[node name="Estrela7" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(459, 276)
+
+[node name="Estrela8" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(585, 240)
+
+[node name="Estrela9" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(639, 240)
+
+[node name="Estrela10" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(693, 240)
+
+[node name="Estrela11" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(747, 240)
+
+[node name="Estrela12" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(801, 240)
+
+[node name="Estrela13" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(927, 250)
+
+[node name="Estrela14" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(945, 234)
+
+[node name="Estrela15" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(963, 234)
+
+[node name="Estrela16" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(981, 250)
+
+[node name="Estrela17" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1017, 240)
+
+[node name="Estrela18" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1053, 240)
+
+[node name="Estrela19" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1089, 276)
+
+[node name="Estrela20" parent="Objetos" instance=ExtResource("estrela_v18")]
+position = Vector2(1143, 276)
+
+[node name="Jogadores" type="Node2D" parent="."]
+
+[node name="Pipo" parent="Jogadores" instance=ExtResource("12_to5lh")]
+position = Vector2(63, 288)
+
+[node name="Glinda" parent="Jogadores" instance=ExtResource("13_l1ox7")]
+position = Vector2(99, 288)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("14_vrovv")
+
+[node name="HUD" parent="." instance=ExtResource("15_fnmlc")]

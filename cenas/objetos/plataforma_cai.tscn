@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/plataforma_cai.gd" id="script"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(18, 8)
+
+[sub_resource type="RectangleShape2D" id="forma_sensor"]
+size = Vector2(14, 4)
+
+[node name="PlataformaCai" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(9, 4)
+shape = SubResource("forma")
+one_way_collision = true
+
+[node name="Sensor" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Sensor"]
+position = Vector2(9, -2)
+shape = SubResource("forma_sensor")

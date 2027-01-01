@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/nuvem_direita.png" id="spr_nuvem_direita"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/nuvem_esquerda.png" id="spr_nuvem_esquerda"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/nuvem_meio.png" id="spr_nuvem_meio"]
+
+[sub_resource type="Gradient" id="gradiente"]
+offsets = PackedFloat32Array(0, 0.65, 1)
+colors = PackedColorArray(0.36, 0.62, 0.95, 1, 0.62, 0.84, 1, 1, 0.86, 0.95, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="ceu"]
+gradient = SubResource("gradiente")
+width = 16
+height = 128
+fill_to = Vector2(0, 1)
+
+[node name="FundoCeu" type="Node2D"]
+
+[node name="Ceu" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Gradiente" type="TextureRect" parent="Ceu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ceu")
+expand_mode = 1
+
+[node name="Nuvens" type="Parallax2D" parent="."]
+z_index = -5
+scroll_scale = Vector2(0.2, 0.1)
+repeat_size = Vector2(700, 0)
+autoscroll = Vector2(-6, 0)
+repeat_times = 4
+
+[node name="Nuvem1" type="Node2D" parent="Nuvens"]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(60, 60)
+
+[node name="P0" type="Sprite2D" parent="Nuvens/Nuvem1"]
+position = Vector2(0, 0)
+texture = ExtResource("spr_nuvem_esquerda")
+
+[node name="P1" type="Sprite2D" parent="Nuvens/Nuvem1"]
+position = Vector2(18, 0)
+texture = ExtResource("spr_nuvem_meio")
+
+[node name="P2" type="Sprite2D" parent="Nuvens/Nuvem1"]
+position = Vector2(36, 0)
+texture = ExtResource("spr_nuvem_direita")
+
+[node name="Nuvem2" type="Node2D" parent="Nuvens"]
+modulate = Color(1, 1, 1, 0.75)
+position = Vector2(260, 30)
+
+[node name="P0" type="Sprite2D" parent="Nuvens/Nuvem2"]
+position = Vector2(0, 0)
+texture = ExtResource("spr_nuvem_esquerda")
+
+[node name="P1" type="Sprite2D" parent="Nuvens/Nuvem2"]
+position = Vector2(18, 0)
+texture = ExtResource("spr_nuvem_meio")
+
+[node name="P2" type="Sprite2D" parent="Nuvens/Nuvem2"]
+position = Vector2(36, 0)
+texture = ExtResource("spr_nuvem_direita")
+
+[node name="Nuvem3" type="Node2D" parent="Nuvens"]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(470, 80)
+
+[node name="P0" type="Sprite2D" parent="Nuvens/Nuvem3"]
+position = Vector2(0, 0)
+texture = ExtResource("spr_nuvem_esquerda")
+
+[node name="P1" type="Sprite2D" parent="Nuvens/Nuvem3"]
+position = Vector2(18, 0)
+texture = ExtResource("spr_nuvem_meio")
+
+[node name="P2" type="Sprite2D" parent="Nuvens/Nuvem3"]
+position = Vector2(36, 0)
+texture = ExtResource("spr_nuvem_direita")
+
+[node name="Nuvem4" type="Node2D" parent="Nuvens"]
+modulate = Color(1, 1, 1, 0.7)
+position = Vector2(600, 40)
+
+[node name="P0" type="Sprite2D" parent="Nuvens/Nuvem4"]
+position = Vector2(0, 0)
+texture = ExtResource("spr_nuvem_esquerda")
+
+[node name="P1" type="Sprite2D" parent="Nuvens/Nuvem4"]
+position = Vector2(18, 0)
+texture = ExtResource("spr_nuvem_meio")
+
+[node name="P2" type="Sprite2D" parent="Nuvens/Nuvem4"]
+position = Vector2(36, 0)
+texture = ExtResource("spr_nuvem_direita")

@@ -1,0 +1,271 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://recursos/tema.tres" id="tema"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/estrela.png" id="spr_estrela"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 5
+script = ExtResource("script")
+
+[node name="LinhaPecas" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 144.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="LinhaEstrelas" type="HBoxContainer" parent="."]
+offset_left = 9.0
+offset_top = 28.0
+offset_right = 80.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Icone" type="TextureRect" parent="LinhaEstrelas"]
+custom_minimum_size = Vector2(13, 13)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("spr_estrela")
+stretch_mode = 3
+
+[node name="LabelEstrelas" type="Label" parent="LinhaEstrelas"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("tema")
+theme_type_variation = &"TextoMundo"
+text = "0/0"
+
+[node name="PainelFase" type="PanelContainer" parent="."]
+theme = ExtResource("tema")
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -60.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 26.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"CaixaPequena"
+
+[node name="LabelFase" type="Label" parent="PainelFase"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fase 1"
+horizontal_alignment = 1
+
+[node name="CaixaTexto" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+theme = ExtResource("tema")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 6.0
+offset_right = 200.0
+offset_bottom = 30.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"CaixaFala"
+
+[node name="Texto" type="Label" parent="CaixaTexto"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_type_variation = &"TextoFala"
+text = "Texto"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Controles" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+theme = ExtResource("tema")
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -26.0
+offset_right = 220.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"CaixaPequena"
+
+[node name="Linha" type="HBoxContainer" parent="Controles"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LabelP1" type="Label" parent="Controles/Linha"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.72, 0.39, 1)
+text = "PIPO: A D anda, W pula, S usa"
+
+[node name="LabelP2" type="Label" parent="Controles/Linha"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.24, 0.33, 1)
+text = "GLINDA: setas andam e pulam, baixo usa"
+
+[node name="PainelPausa" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+theme = ExtResource("tema")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Escurecer" type="ColorRect" parent="PainelPausa"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.11, 0.17, 0.6)
+
+[node name="Centro" type="CenterContainer" parent="PainelPausa"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Painel" type="PanelContainer" parent="PainelPausa/Centro"]
+layout_mode = 2
+
+[node name="Itens" type="VBoxContainer" parent="PainelPausa/Centro/Painel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="PainelPausa/Centro/Painel/Itens"]
+layout_mode = 2
+theme_type_variation = &"TituloPainel"
+text = "Pausa"
+horizontal_alignment = 1
+
+[node name="BotaoContinuar" type="Button" parent="PainelPausa/Centro/Painel/Itens"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continuar"
+
+[node name="BotaoReiniciar" type="Button" parent="PainelPausa/Centro/Painel/Itens"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Recomeçar a fase"
+
+[node name="BotaoMenu" type="Button" parent="PainelPausa/Centro/Painel/Itens"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Menu principal"
+
+[node name="Espaco" type="Control" parent="PainelPausa/Centro/Painel/Itens"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="ControlesP1" type="Label" parent="PainelPausa/Centro/Painel/Itens"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.72, 0.39, 1)
+text = "PIPO: A e D andam, W pula, S usa"
+horizontal_alignment = 1
+
+[node name="ControlesP2" type="Label" parent="PainelPausa/Centro/Painel/Itens"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.24, 0.33, 1)
+text = "GLINDA: setas andam e pulam, seta para baixo usa"
+horizontal_alignment = 1
+
+[node name="PainelFim" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+theme = ExtResource("tema")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Escurecer" type="ColorRect" parent="PainelFim"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.11, 0.17, 0.5)
+
+[node name="Centro" type="CenterContainer" parent="PainelFim"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Painel" type="PanelContainer" parent="PainelFim/Centro"]
+layout_mode = 2
+
+[node name="Itens" type="VBoxContainer" parent="PainelFim/Centro/Painel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="PainelFim/Centro/Painel/Itens"]
+layout_mode = 2
+theme_type_variation = &"TituloPainel"
+text = "Fase concluída!"
+horizontal_alignment = 1
+
+[node name="LabelResultado" type="Label" parent="PainelFim/Centro/Painel/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoDestaque"
+text = "Peça da nave: Engrenagem!"
+horizontal_alignment = 1
+
+[node name="Nota" type="HBoxContainer" parent="PainelFim/Centro/Painel/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LinhaPecasFim" type="HBoxContainer" parent="PainelFim/Centro/Painel/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="LabelLicao" type="Label" parent="PainelFim/Centro/Painel/Itens"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Lição"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BotaoProxima" type="Button" parent="PainelFim/Centro/Painel/Itens"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Próxima fase"

@@ -1,0 +1,378 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/cutscene_intro.gd" id="script"]
+[ext_resource type="Theme" path="res://recursos/tema.tres" id="tema"]
+[ext_resource type="PackedScene" path="res://cenas/ui/fundo_ceu.tscn" id="ceu"]
+[ext_resource type="PackedScene" path="res://cenas/ui/fundo_menu.tscn" id="chao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/pipo_1.png" id="spr_pipo_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/pipo_2.png" id="spr_pipo_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/glinda_1.png" id="spr_glinda_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/glinda_2.png" id="spr_glinda_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/caixa.png" id="spr_caixa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/coracao.png" id="spr_coracao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/nave.png" id="spr_nave"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/nave_quebrada.png" id="spr_nave_quebrada"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/planeta.png" id="spr_planeta"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/fogo_1.png" id="spr_fogo_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/fogo_2.png" id="spr_fogo_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/explosao_1.png" id="spr_explosao_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/explosao_2.png" id="spr_explosao_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/explosao_3.png" id="spr_explosao_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/fumaca.png" id="spr_fumaca"]
+
+[sub_resource type="Gradient" id="gradiente_espaco"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.05, 0.05, 0.14, 1, 0.1, 0.11, 0.27, 1, 0.2, 0.17, 0.38, 1)
+
+[sub_resource type="GradientTexture2D" id="espaco"]
+gradient = SubResource("gradiente_espaco")
+width = 16
+height = 128
+fill_to = Vector2(0, 1)
+
+[sub_resource type="SpriteFrames" id="fogo_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_fogo_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("spr_fogo_2")
+}],
+"loop": true,
+"name": &"queimar",
+"speed": 12.0
+}]
+
+[sub_resource type="SpriteFrames" id="explosao_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_explosao_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("spr_explosao_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("spr_explosao_3")
+}],
+"loop": false,
+"name": &"explodir",
+"speed": 12.0
+}]
+
+[sub_resource type="SpriteFrames" id="pipo_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_pipo_1")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_pipo_2")
+}],
+"loop": true,
+"name": &"pulo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_pipo_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("spr_pipo_2")
+}],
+"loop": true,
+"name": &"andar",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="glinda_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_1")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_2")
+}],
+"loop": true,
+"name": &"pulo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_2")
+}],
+"loop": true,
+"name": &"andar",
+"speed": 8.0
+}]
+
+[node name="CutsceneIntro" type="Node2D"]
+script = ExtResource("script")
+
+[node name="FundoEspaco" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = -9
+
+[node name="Gradiente" type="TextureRect" parent="FundoEspaco"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("espaco")
+expand_mode = 1
+
+[node name="Mundo" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Espaco" type="Node2D" parent="Mundo"]
+unique_name_in_owner = true
+
+[node name="EstrelasLonge" type="Parallax2D" parent="Mundo/Espaco"]
+unique_name_in_owner = true
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-12, 0)
+repeat_times = 2
+
+[node name="EstrelasPerto" type="Parallax2D" parent="Mundo/Espaco"]
+unique_name_in_owner = true
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-40, 0)
+repeat_times = 2
+
+[node name="Planeta" type="Sprite2D" parent="Mundo/Espaco"]
+unique_name_in_owner = true
+position = Vector2(540, 96)
+texture = ExtResource("spr_planeta")
+
+[node name="NaveEspaco" type="Node2D" parent="Mundo/Espaco"]
+unique_name_in_owner = true
+position = Vector2(240, 190)
+scale = Vector2(2, 2)
+
+[node name="Balanco" type="Node2D" parent="Mundo/Espaco/NaveEspaco"]
+unique_name_in_owner = true
+
+[node name="Fogo" type="AnimatedSprite2D" parent="Mundo/Espaco/NaveEspaco/Balanco"]
+unique_name_in_owner = true
+position = Vector2(-34, 3.5)
+sprite_frames = SubResource("fogo_frames")
+animation = &"queimar"
+autoplay = "queimar"
+
+[node name="CorpoEspaco" type="Sprite2D" parent="Mundo/Espaco/NaveEspaco/Balanco"]
+unique_name_in_owner = true
+texture = ExtResource("spr_nave")
+
+[node name="Superficie" type="Node2D" parent="Mundo"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Ceu" parent="Mundo/Superficie" instance=ExtResource("ceu")]
+
+[node name="Chao" parent="Mundo/Superficie" instance=ExtResource("chao")]
+
+[node name="NaveCaida" type="Sprite2D" parent="Mundo/Superficie"]
+unique_name_in_owner = true
+position = Vector2(500, 298)
+rotation = 0.22
+scale = Vector2(2, 2)
+texture = ExtResource("spr_nave_quebrada")
+
+[node name="Caixa" type="Sprite2D" parent="Mundo/Superficie"]
+unique_name_in_owner = true
+position = Vector2(380, 306)
+scale = Vector2(2, 2)
+texture = ExtResource("spr_caixa")
+
+[node name="Pipo" type="AnimatedSprite2D" parent="Mundo/Superficie"]
+unique_name_in_owner = true
+position = Vector2(250, 300)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("pipo_frames")
+animation = &"parado"
+
+[node name="Glinda" type="AnimatedSprite2D" parent="Mundo/Superficie"]
+unique_name_in_owner = true
+position = Vector2(330, 300)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("glinda_frames")
+animation = &"parado"
+flip_h = true
+
+[node name="Coracao" type="Sprite2D" parent="Mundo/Superficie"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(290, 250)
+scale = Vector2(2, 2)
+texture = ExtResource("spr_coracao")
+
+[node name="Efeitos" type="Node2D" parent="Mundo"]
+unique_name_in_owner = true
+z_index = 5
+
+[node name="ModeloExplosao" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(2, 2)
+sprite_frames = SubResource("explosao_frames")
+animation = &"explodir"
+
+[node name="ModeloFumaca" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("spr_fumaca")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Tela" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("tema")
+
+[node name="CaixaFala" type="PanelContainer" parent="Interface/Tela"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -215.0
+offset_top = 8.0
+offset_right = 215.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"CaixaFala"
+
+[node name="Linha" type="HBoxContainer" parent="Interface/Tela/CaixaFala"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Retrato" type="TextureRect" parent="Interface/Tela/CaixaFala/Linha"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("spr_pipo_1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Textos" type="VBoxContainer" parent="Interface/Tela/CaixaFala/Linha"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Nome" type="Label" parent="Interface/Tela/CaixaFala/Linha/Textos"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoFala"
+text = "Pipo"
+
+[node name="Texto" type="Label" parent="Interface/Tela/CaixaFala/Linha/Textos"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_type_variation = &"TextoFala"
+text = "Texto"
+autowrap_mode = 3
+
+[node name="Seta" type="Label" parent="Interface/Tela/CaixaFala/Linha"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"TextoFala"
+theme_override_colors/font_color = Color(1, 0.803922, 0.458824, 1)
+text = "»"
+
+[node name="Ajuda" type="PanelContainer" parent="Interface/Tela"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -26.0
+offset_right = 200.0
+offset_bottom = -6.0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"CaixaPequena"
+
+[node name="Texto" type="Label" parent="Interface/Tela/Ajuda"]
+layout_mode = 2
+text = "Enter ou clique: continuar"
+
+[node name="BotaoPular" type="Button" parent="Interface/Tela"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -126.0
+offset_top = -28.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+text = "Pular história"
+
+[node name="TituloFinal" type="Label" parent="Interface/Tela"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -110.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(320, 35)
+theme_type_variation = &"TituloJogo"
+theme_override_font_sizes/font_size = 64
+text = "Vamos juntos!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Preto" type="ColorRect" parent="Fade"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.0627451, 0.12549, 1)

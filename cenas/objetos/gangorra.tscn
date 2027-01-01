@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/gangorra.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/gangorra_reta.png" id="spr_gangorra"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(54, 6)
+
+[node name="Gangorra" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("spr_gangorra")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("forma")
+one_way_collision = true

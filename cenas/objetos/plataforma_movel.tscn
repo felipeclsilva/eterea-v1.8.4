@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/plataforma_movel.gd" id="script"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(36, 8)
+
+[node name="PlataformaMovel" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Luz" type="Polygon2D" parent="."]
+color = Color(1, 0.62, 0.25, 1)
+polygon = PackedVector2Array(2, 6, 34, 6, 34, 8, 2, 8)
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(18, 4)
+shape = SubResource("forma")
+one_way_collision = true

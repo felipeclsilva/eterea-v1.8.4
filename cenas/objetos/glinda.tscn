@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://recursos/tema.tres" id="tema"]
+[ext_resource type="Script" path="res://scripts/jogador.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/glinda_1.png" id="spr_glinda_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/glinda_2.png" id="spr_glinda_2"]
+
+[sub_resource type="SpriteFrames" id="animacoes"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_2")
+}],
+"loop": true,
+"name": &"andar",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_1")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_2")
+}],
+"loop": true,
+"name": &"pulo",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="forma_corpo"]
+size = Vector2(16, 22)
+
+[sub_resource type="RectangleShape2D" id="forma_cabeca"]
+size = Vector2(14, 4)
+
+[sub_resource type="CircleShape2D" id="forma_uso"]
+radius = 14.0
+
+[node name="Glinda" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 21
+floor_snap_length = 3.0
+script = ExtResource("1_script")
+nome = "Glinda"
+prefixo = "p2"
+forca_pulo = 240.0
+pode_empurrar = true
+som_do_pulo = "pulo_glinda"
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -12)
+sprite_frames = SubResource("animacoes")
+animation = &"parado"
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("forma_corpo")
+
+[node name="Cabeca" type="AnimatableBody2D" parent="."]
+position = Vector2(0, -22)
+collision_layer = 16
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Forma" type="CollisionShape2D" parent="Cabeca"]
+position = Vector2(0, 2)
+shape = SubResource("forma_cabeca")
+one_way_collision = true
+
+[node name="AreaUso" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="AreaUso"]
+position = Vector2(0, -11)
+shape = SubResource("forma_uso")
+
+[node name="Nome" type="Label" parent="."]
+theme = ExtResource("tema")
+offset_left = -30.0
+offset_top = -42.0
+offset_right = 30.0
+offset_bottom = -26.0
+theme_type_variation = &"TextoMundo"
+theme_override_colors/font_color = Color(1, 0.7, 0.85, 1)
+text = "Glinda"
+horizontal_alignment = 1

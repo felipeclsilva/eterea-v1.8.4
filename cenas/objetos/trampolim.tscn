@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/trampolim.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/trampolim.png" id="spr_trampolim"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(16, 8)
+
+[node name="Trampolim" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -9)
+texture = ExtResource("spr_trampolim")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("forma")

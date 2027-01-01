@@ -1,0 +1,521 @@
+[gd_resource type="TileSet" format=3 uid="uid://typocj1l4nsj"]
+
+[ext_resource type="Texture2D" uid="uid://d3g51bb0qv3of" path="res://assets/sprites/tiles/areia_01.png" id="tex_areia_01"]
+[ext_resource type="Texture2D" uid="uid://diqpy82meqxir" path="res://assets/sprites/tiles/areia_02.png" id="tex_areia_02"]
+[ext_resource type="Texture2D" uid="uid://llyphv6crkrv" path="res://assets/sprites/tiles/areia_03.png" id="tex_areia_03"]
+[ext_resource type="Texture2D" uid="uid://dmw2xfck561of" path="res://assets/sprites/tiles/areia_04.png" id="tex_areia_04"]
+[ext_resource type="Texture2D" uid="uid://bw8nrrdlujo1s" path="res://assets/sprites/tiles/areia_05.png" id="tex_areia_05"]
+[ext_resource type="Texture2D" uid="uid://n1gluhqe338f" path="res://assets/sprites/tiles/areia_06.png" id="tex_areia_06"]
+[ext_resource type="Texture2D" uid="uid://6xtxjuvhbc31" path="res://assets/sprites/tiles/areia_07.png" id="tex_areia_07"]
+[ext_resource type="Texture2D" uid="uid://ci3m2ppbghejq" path="res://assets/sprites/tiles/areia_08.png" id="tex_areia_08"]
+[ext_resource type="Texture2D" uid="uid://rgfydiaawnny" path="res://assets/sprites/tiles/arvore_copa.png" id="tex_arvore_copa"]
+[ext_resource type="Texture2D" uid="uid://crqts27ikovxf" path="res://assets/sprites/tiles/arvore_tronco_01.png" id="tex_arvore_tronco_01"]
+[ext_resource type="Texture2D" uid="uid://4oq4t40w5x1o" path="res://assets/sprites/tiles/arvore_tronco_02.png" id="tex_arvore_tronco_02"]
+[ext_resource type="Texture2D" uid="uid://mxxre2277j7m" path="res://assets/sprites/tiles/arvore_tronco_base.png" id="tex_arvore_tronco_base"]
+[ext_resource type="Texture2D" uid="uid://b0knbhe8yxsoj" path="res://assets/sprites/tiles/arvore_tronco_folhas.png" id="tex_arvore_tronco_folhas"]
+[ext_resource type="Texture2D" uid="uid://frto8gke21dr" path="res://assets/sprites/tiles/arvore_tronco_galhos.png" id="tex_arvore_tronco_galhos"]
+[ext_resource type="Texture2D" uid="uid://bnhwb4ho78hf3" path="res://assets/sprites/tiles/boneco_neve.png" id="tex_boneco_neve"]
+[ext_resource type="Texture2D" uid="uid://dr5108jj1su28" path="res://assets/sprites/tiles/broto.png" id="tex_broto"]
+[ext_resource type="Texture2D" uid="uid://d4efy53vsvim5" path="res://assets/sprites/tiles/cacto.png" id="tex_cacto"]
+[ext_resource type="Texture2D" uid="uid://b68xh633ai3ki" path="res://assets/sprites/tiles/cogumelo.png" id="tex_cogumelo"]
+[ext_resource type="Texture2D" uid="uid://dvo78o8mf5dep" path="res://assets/sprites/tiles/cogumelo_gigante_01.png" id="tex_cogumelo_gigante_01"]
+[ext_resource type="Texture2D" uid="uid://ce4qpjx56e0yl" path="res://assets/sprites/tiles/cogumelo_gigante_02.png" id="tex_cogumelo_gigante_02"]
+[ext_resource type="Texture2D" uid="uid://b6p5bvg80p2lo" path="res://assets/sprites/tiles/cogumelo_gigante_03.png" id="tex_cogumelo_gigante_03"]
+[ext_resource type="Texture2D" uid="uid://dbp5k7hg1wjnp" path="res://assets/sprites/tiles/cogumelo_gigante_04.png" id="tex_cogumelo_gigante_04"]
+[ext_resource type="Texture2D" uid="uid://cemolmp36uphf" path="res://assets/sprites/tiles/cogumelo_gigante_caule_01.png" id="tex_cogumelo_gigante_caule_01"]
+[ext_resource type="Texture2D" uid="uid://hb4aled7d5d2" path="res://assets/sprites/tiles/cogumelo_gigante_caule_02.png" id="tex_cogumelo_gigante_caule_02"]
+[ext_resource type="Texture2D" uid="uid://djlw1c6gffwjq" path="res://assets/sprites/tiles/cogumelo_gigante_caule_base.png" id="tex_cogumelo_gigante_caule_base"]
+[ext_resource type="Texture2D" uid="uid://ec6ylnaey7x2" path="res://assets/sprites/tiles/escada.png" id="tex_escada"]
+[ext_resource type="Texture2D" uid="uid://rw7nnorsy7x3" path="res://assets/sprites/tiles/escada_topo.png" id="tex_escada_topo"]
+[ext_resource type="Texture2D" uid="uid://dxu28l33x7ixq" path="res://assets/sprites/tiles/gelo_direita.png" id="tex_gelo_direita"]
+[ext_resource type="Texture2D" uid="uid://bj2t2lo15fk06" path="res://assets/sprites/tiles/gelo_esquerda.png" id="tex_gelo_esquerda"]
+[ext_resource type="Texture2D" uid="uid://dyd6olgm7f1cn" path="res://assets/sprites/tiles/gelo_meio.png" id="tex_gelo_meio"]
+[ext_resource type="Texture2D" uid="uid://c8fdh7niu0ruv" path="res://assets/sprites/tiles/grama_01.png" id="tex_grama_01"]
+[ext_resource type="Texture2D" uid="uid://c3fdelb5mnqpv" path="res://assets/sprites/tiles/grama_02.png" id="tex_grama_02"]
+[ext_resource type="Texture2D" uid="uid://dmir538lg5vvw" path="res://assets/sprites/tiles/grama_03.png" id="tex_grama_03"]
+[ext_resource type="Texture2D" uid="uid://b7kj5xs0ruxgd" path="res://assets/sprites/tiles/grama_04.png" id="tex_grama_04"]
+[ext_resource type="Texture2D" uid="uid://0ds7hkk1iomb" path="res://assets/sprites/tiles/grama_05.png" id="tex_grama_05"]
+[ext_resource type="Texture2D" uid="uid://nnrd8ptdkgr2" path="res://assets/sprites/tiles/grama_06.png" id="tex_grama_06"]
+[ext_resource type="Texture2D" uid="uid://c7ypu3s5rrajm" path="res://assets/sprites/tiles/grama_07.png" id="tex_grama_07"]
+[ext_resource type="Texture2D" uid="uid://bc53o5codhir3" path="res://assets/sprites/tiles/grama_08.png" id="tex_grama_08"]
+[ext_resource type="Texture2D" uid="uid://d11ijpqg0vrb4" path="res://assets/sprites/tiles/neve_01.png" id="tex_neve_01"]
+[ext_resource type="Texture2D" uid="uid://b1mlltxj6q35m" path="res://assets/sprites/tiles/neve_02.png" id="tex_neve_02"]
+[ext_resource type="Texture2D" uid="uid://d03k31kxel6d" path="res://assets/sprites/tiles/neve_03.png" id="tex_neve_03"]
+[ext_resource type="Texture2D" uid="uid://dkvkfwosw7gs2" path="res://assets/sprites/tiles/neve_04.png" id="tex_neve_04"]
+[ext_resource type="Texture2D" uid="uid://cxxuaw10wpll2" path="res://assets/sprites/tiles/neve_05.png" id="tex_neve_05"]
+[ext_resource type="Texture2D" uid="uid://bjahe6rtsqidd" path="res://assets/sprites/tiles/neve_06.png" id="tex_neve_06"]
+[ext_resource type="Texture2D" uid="uid://ngov3plhv1h1" path="res://assets/sprites/tiles/neve_07.png" id="tex_neve_07"]
+[ext_resource type="Texture2D" uid="uid://bgi0yjststnov" path="res://assets/sprites/tiles/neve_08.png" id="tex_neve_08"]
+[ext_resource type="Texture2D" uid="uid://dm80ip2np0gi1" path="res://assets/sprites/tiles/pinheiro.png" id="tex_pinheiro"]
+[ext_resource type="Texture2D" uid="uid://yyhlvef6uf64" path="res://assets/sprites/tiles/placa_seta_direita.png" id="tex_placa_seta_direita"]
+[ext_resource type="Texture2D" uid="uid://chygln8u0r1ju" path="res://assets/sprites/tiles/placa_seta_esquerda.png" id="tex_placa_seta_esquerda"]
+[ext_resource type="Texture2D" uid="uid://bhlydco7dg00p" path="res://assets/sprites/tiles/placa_vazia.png" id="tex_placa_vazia"]
+[ext_resource type="Texture2D" uid="uid://qmssh755evxp" path="res://assets/sprites/tiles/planta.png" id="tex_planta"]
+[ext_resource type="Texture2D" uid="uid://g4mwk53ewh8x" path="res://assets/sprites/tiles/plataforma_madeira.png" id="tex_plataforma_madeira"]
+[ext_resource type="Texture2D" uid="uid://krksher4sj13" path="res://assets/sprites/tiles/terra_01.png" id="tex_terra_01"]
+[ext_resource type="Texture2D" uid="uid://biexl5t1gmo2g" path="res://assets/sprites/tiles/terra_02.png" id="tex_terra_02"]
+[ext_resource type="Texture2D" uid="uid://c2dp8icyrvuix" path="res://assets/sprites/tiles/terra_03.png" id="tex_terra_03"]
+[ext_resource type="Texture2D" uid="uid://dimsyrp68unvh" path="res://assets/sprites/tiles/terra_04.png" id="tex_terra_04"]
+[ext_resource type="Texture2D" uid="uid://cjuqy1dcwfjdr" path="res://assets/sprites/tiles/terra_05.png" id="tex_terra_05"]
+[ext_resource type="Texture2D" uid="uid://dmqcgngdl4pdq" path="res://assets/sprites/tiles/terra_06.png" id="tex_terra_06"]
+[ext_resource type="Texture2D" uid="uid://k0hasha3y6ng" path="res://assets/sprites/tiles/terra_07.png" id="tex_terra_07"]
+[ext_resource type="Texture2D" uid="uid://dsa7soo7ks2at" path="res://assets/sprites/tiles/terra_08.png" id="tex_terra_08"]
+
+[sub_resource type="TileSetAtlasSource" id="fonte_grama_01"]
+resource_name = "grama_01"
+texture = ExtResource("tex_grama_01")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_grama_02"]
+resource_name = "grama_02"
+texture = ExtResource("tex_grama_02")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_areia_03"]
+resource_name = "areia_03"
+texture = ExtResource("tex_areia_03")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_areia_04"]
+resource_name = "areia_04"
+texture = ExtResource("tex_areia_04")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_areia_05"]
+resource_name = "areia_05"
+texture = ExtResource("tex_areia_05")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_areia_06"]
+resource_name = "areia_06"
+texture = ExtResource("tex_areia_06")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_areia_07"]
+resource_name = "areia_07"
+texture = ExtResource("tex_areia_07")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_areia_08"]
+resource_name = "areia_08"
+texture = ExtResource("tex_areia_08")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_neve_01"]
+resource_name = "neve_01"
+texture = ExtResource("tex_neve_01")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_neve_02"]
+resource_name = "neve_02"
+texture = ExtResource("tex_neve_02")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_neve_03"]
+resource_name = "neve_03"
+texture = ExtResource("tex_neve_03")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_neve_04"]
+resource_name = "neve_04"
+texture = ExtResource("tex_neve_04")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_grama_03"]
+resource_name = "grama_03"
+texture = ExtResource("tex_grama_03")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_neve_05"]
+resource_name = "neve_05"
+texture = ExtResource("tex_neve_05")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_neve_06"]
+resource_name = "neve_06"
+texture = ExtResource("tex_neve_06")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_neve_07"]
+resource_name = "neve_07"
+texture = ExtResource("tex_neve_07")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_neve_08"]
+resource_name = "neve_08"
+texture = ExtResource("tex_neve_08")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_terra_01"]
+resource_name = "terra_01"
+texture = ExtResource("tex_terra_01")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_terra_02"]
+resource_name = "terra_02"
+texture = ExtResource("tex_terra_02")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_terra_03"]
+resource_name = "terra_03"
+texture = ExtResource("tex_terra_03")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_terra_04"]
+resource_name = "terra_04"
+texture = ExtResource("tex_terra_04")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_terra_05"]
+resource_name = "terra_05"
+texture = ExtResource("tex_terra_05")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_terra_06"]
+resource_name = "terra_06"
+texture = ExtResource("tex_terra_06")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_grama_04"]
+resource_name = "grama_04"
+texture = ExtResource("tex_grama_04")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_terra_07"]
+resource_name = "terra_07"
+texture = ExtResource("tex_terra_07")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_terra_08"]
+resource_name = "terra_08"
+texture = ExtResource("tex_terra_08")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_plataforma_madeira"]
+resource_name = "plataforma_madeira"
+texture = ExtResource("tex_plataforma_madeira")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, -2, -9, -2)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+
+[sub_resource type="TileSetAtlasSource" id="fonte_broto"]
+resource_name = "broto"
+texture = ExtResource("tex_broto")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_planta"]
+resource_name = "planta"
+texture = ExtResource("tex_planta")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_pinheiro"]
+resource_name = "pinheiro"
+texture = ExtResource("tex_pinheiro")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cacto"]
+resource_name = "cacto"
+texture = ExtResource("tex_cacto")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cogumelo"]
+resource_name = "cogumelo"
+texture = ExtResource("tex_cogumelo")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_boneco_neve"]
+resource_name = "boneco_neve"
+texture = ExtResource("tex_boneco_neve")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_placa_seta_esquerda"]
+resource_name = "placa_seta_esquerda"
+texture = ExtResource("tex_placa_seta_esquerda")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_grama_05"]
+resource_name = "grama_05"
+texture = ExtResource("tex_grama_05")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_placa_seta_direita"]
+resource_name = "placa_seta_direita"
+texture = ExtResource("tex_placa_seta_direita")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_placa_vazia"]
+resource_name = "placa_vazia"
+texture = ExtResource("tex_placa_vazia")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_escada_topo"]
+resource_name = "escada_topo"
+texture = ExtResource("tex_escada_topo")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_escada"]
+resource_name = "escada"
+texture = ExtResource("tex_escada")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cogumelo_gigante_01"]
+resource_name = "cogumelo_gigante_01"
+texture = ExtResource("tex_cogumelo_gigante_01")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cogumelo_gigante_02"]
+resource_name = "cogumelo_gigante_02"
+texture = ExtResource("tex_cogumelo_gigante_02")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cogumelo_gigante_03"]
+resource_name = "cogumelo_gigante_03"
+texture = ExtResource("tex_cogumelo_gigante_03")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cogumelo_gigante_04"]
+resource_name = "cogumelo_gigante_04"
+texture = ExtResource("tex_cogumelo_gigante_04")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cogumelo_gigante_caule_01"]
+resource_name = "cogumelo_gigante_caule_01"
+texture = ExtResource("tex_cogumelo_gigante_caule_01")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cogumelo_gigante_caule_02"]
+resource_name = "cogumelo_gigante_caule_02"
+texture = ExtResource("tex_cogumelo_gigante_caule_02")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_grama_06"]
+resource_name = "grama_06"
+texture = ExtResource("tex_grama_06")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_cogumelo_gigante_caule_base"]
+resource_name = "cogumelo_gigante_caule_base"
+texture = ExtResource("tex_cogumelo_gigante_caule_base")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_arvore_tronco_folhas"]
+resource_name = "arvore_tronco_folhas"
+texture = ExtResource("tex_arvore_tronco_folhas")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_arvore_copa"]
+resource_name = "arvore_copa"
+texture = ExtResource("tex_arvore_copa")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_arvore_tronco_01"]
+resource_name = "arvore_tronco_01"
+texture = ExtResource("tex_arvore_tronco_01")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_arvore_tronco_galhos"]
+resource_name = "arvore_tronco_galhos"
+texture = ExtResource("tex_arvore_tronco_galhos")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_arvore_tronco_02"]
+resource_name = "arvore_tronco_02"
+texture = ExtResource("tex_arvore_tronco_02")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_arvore_tronco_base"]
+resource_name = "arvore_tronco_base"
+texture = ExtResource("tex_arvore_tronco_base")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_gelo_esquerda"]
+resource_name = "gelo_esquerda"
+texture = ExtResource("tex_gelo_esquerda")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_gelo_meio"]
+resource_name = "gelo_meio"
+texture = ExtResource("tex_gelo_meio")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_gelo_direita"]
+resource_name = "gelo_direita"
+texture = ExtResource("tex_gelo_direita")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fonte_grama_07"]
+resource_name = "grama_07"
+texture = ExtResource("tex_grama_07")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_grama_08"]
+resource_name = "grama_08"
+texture = ExtResource("tex_grama_08")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_areia_01"]
+resource_name = "areia_01"
+texture = ExtResource("tex_areia_01")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSetAtlasSource" id="fonte_areia_02"]
+resource_name = "areia_02"
+texture = ExtResource("tex_areia_02")
+texture_region_size = Vector2i(18, 18)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[resource]
+tile_size = Vector2i(18, 18)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("fonte_grama_01")
+sources/1 = SubResource("fonte_grama_02")
+sources/2 = SubResource("fonte_grama_03")
+sources/3 = SubResource("fonte_grama_04")
+sources/4 = SubResource("fonte_grama_05")
+sources/5 = SubResource("fonte_grama_06")
+sources/6 = SubResource("fonte_grama_07")
+sources/7 = SubResource("fonte_grama_08")
+sources/8 = SubResource("fonte_areia_01")
+sources/9 = SubResource("fonte_areia_02")
+sources/10 = SubResource("fonte_areia_03")
+sources/11 = SubResource("fonte_areia_04")
+sources/12 = SubResource("fonte_areia_05")
+sources/13 = SubResource("fonte_areia_06")
+sources/14 = SubResource("fonte_areia_07")
+sources/15 = SubResource("fonte_areia_08")
+sources/16 = SubResource("fonte_neve_01")
+sources/17 = SubResource("fonte_neve_02")
+sources/18 = SubResource("fonte_neve_03")
+sources/19 = SubResource("fonte_neve_04")
+sources/20 = SubResource("fonte_neve_05")
+sources/21 = SubResource("fonte_neve_06")
+sources/22 = SubResource("fonte_neve_07")
+sources/23 = SubResource("fonte_neve_08")
+sources/24 = SubResource("fonte_terra_01")
+sources/25 = SubResource("fonte_terra_02")
+sources/26 = SubResource("fonte_terra_03")
+sources/27 = SubResource("fonte_terra_04")
+sources/28 = SubResource("fonte_terra_05")
+sources/29 = SubResource("fonte_terra_06")
+sources/30 = SubResource("fonte_terra_07")
+sources/31 = SubResource("fonte_terra_08")
+sources/32 = SubResource("fonte_plataforma_madeira")
+sources/33 = SubResource("fonte_broto")
+sources/34 = SubResource("fonte_planta")
+sources/35 = SubResource("fonte_pinheiro")
+sources/36 = SubResource("fonte_cacto")
+sources/37 = SubResource("fonte_cogumelo")
+sources/38 = SubResource("fonte_boneco_neve")
+sources/39 = SubResource("fonte_placa_seta_esquerda")
+sources/40 = SubResource("fonte_placa_seta_direita")
+sources/41 = SubResource("fonte_placa_vazia")
+sources/42 = SubResource("fonte_escada_topo")
+sources/43 = SubResource("fonte_escada")
+sources/44 = SubResource("fonte_cogumelo_gigante_01")
+sources/45 = SubResource("fonte_cogumelo_gigante_02")
+sources/46 = SubResource("fonte_cogumelo_gigante_03")
+sources/47 = SubResource("fonte_cogumelo_gigante_04")
+sources/48 = SubResource("fonte_cogumelo_gigante_caule_01")
+sources/49 = SubResource("fonte_cogumelo_gigante_caule_02")
+sources/50 = SubResource("fonte_cogumelo_gigante_caule_base")
+sources/51 = SubResource("fonte_arvore_tronco_folhas")
+sources/52 = SubResource("fonte_arvore_copa")
+sources/53 = SubResource("fonte_arvore_tronco_01")
+sources/54 = SubResource("fonte_arvore_tronco_galhos")
+sources/55 = SubResource("fonte_arvore_tronco_02")
+sources/56 = SubResource("fonte_arvore_tronco_base")
+sources/57 = SubResource("fonte_gelo_esquerda")
+sources/58 = SubResource("fonte_gelo_meio")
+sources/59 = SubResource("fonte_gelo_direita")

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/caixa.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/caixa.png" id="spr_caixa"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(16, 18)
+
+[node name="Caixa" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -9)
+texture = ExtResource("spr_caixa")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("forma")

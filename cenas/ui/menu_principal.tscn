@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://bthhbsdnhifdi"]
+
+[ext_resource type="PackedScene" path="res://cenas/ui/fundo_ceu.tscn" id="ceu"]
+[ext_resource type="PackedScene" path="res://cenas/ui/fundo_menu.tscn" id="chao"]
+[ext_resource type="Script" path="res://scripts/ui/menu_cenario.gd" id="cenario"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/nave_quebrada.png" id="spr_nave"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/glinda_1.png" id="spr_glinda_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/glinda_2.png" id="spr_glinda_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/pipo_1.png" id="spr_pipo_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personagens/pipo_2.png" id="spr_pipo_2"]
+[ext_resource type="Script" uid="uid://b67n8td38h4fx" path="res://scripts/ui/menu_principal.gd" id="script"]
+[ext_resource type="Theme" path="res://recursos/tema.tres" id="tema"]
+
+[sub_resource type="SpriteFrames" id="pipo_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_pipo_1")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_pipo_2")
+}],
+"loop": true,
+"name": &"pulo",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="glinda_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_1")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("spr_glinda_2")
+}],
+"loop": true,
+"name": &"pulo",
+"speed": 5.0
+}]
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("tema")
+script = ExtResource("script")
+
+[node name="Ceu" parent="." instance=ExtResource("ceu")]
+
+[node name="Cenario" type="Node2D" parent="."]
+script = ExtResource("cenario")
+
+[node name="Chao" parent="." instance=ExtResource("chao")]
+
+[node name="Nave" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(540, 296)
+rotation = 0.22
+scale = Vector2(2, 2)
+texture = ExtResource("spr_nave")
+
+[node name="Efeitos" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Pipo" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(84, 300)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("pipo_frames")
+animation = &"parado"
+
+[node name="Glinda" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(136, 300)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("glinda_frames")
+animation = &"parado"
+flip_h = true
+
+[node name="Cabecalho" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Letras" type="Control" parent="Cabecalho"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_top = 24.0
+offset_right = 640.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="Subtitulo" type="Label" parent="Cabecalho"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 102.0
+offset_bottom = 118.0
+grow_horizontal = 2
+theme_type_variation = &"TextoMundo"
+text = "Uma aventura de amizade e cooperação"
+horizontal_alignment = 1
+
+[node name="Pecas" type="Control" parent="Cabecalho"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 140.0
+mouse_filter = 2
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 116.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PainelMenu" type="VBoxContainer" parent="Centro"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BotaoJogar" type="Button" parent="Centro/PainelMenu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Jogar"
+
+[node name="Linha" type="HBoxContainer" parent="Centro/PainelMenu"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BotaoComoJogar" type="Button" parent="Centro/PainelMenu/Linha"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Como jogar"
+
+[node name="BotaoFases" type="Button" parent="Centro/PainelMenu/Linha"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Fases"
+
+[node name="BotaoSair" type="Button" parent="Centro/PainelMenu/Linha"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Sair"
+
+[node name="PainelComoJogar" type="PanelContainer" parent="Centro"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Itens" type="VBoxContainer" parent="Centro/PainelComoJogar"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Titulo" type="Label" parent="Centro/PainelComoJogar/Itens"]
+layout_mode = 2
+theme_type_variation = &"TituloPainel"
+text = "Como jogar"
+horizontal_alignment = 1
+
+[node name="Duplas" type="HBoxContainer" parent="Centro/PainelComoJogar/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Regras" type="VBoxContainer" parent="Centro/PainelComoJogar/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="BotaoVoltarComo" type="Button" parent="Centro/PainelComoJogar/Itens"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"
+
+[node name="PainelFases" type="PanelContainer" parent="Centro"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Itens" type="VBoxContainer" parent="Centro/PainelFases"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="Centro/PainelFases/Itens"]
+layout_mode = 2
+theme_type_variation = &"TituloPainel"
+text = "Fases"
+horizontal_alignment = 1
+
+[node name="GradeFases" type="GridContainer" parent="Centro/PainelFases/Itens"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="BotaoVoltarFases" type="Button" parent="Centro/PainelFases/Itens"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"

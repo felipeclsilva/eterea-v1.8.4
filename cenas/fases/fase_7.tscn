@@ -1,0 +1,308 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/fase.gd" id="1_fase"]
+[ext_resource type="PackedScene" path="res://cenas/ui/fundo_ceu.tscn" id="2_ceu"]
+[ext_resource type="TileSet" path="res://recursos/tileset.tres" id="3_tiles"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/botao_pressao.tscn" id="o0_botao_pressao"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/portao.tscn" id="o1_portao"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/ventilador.tscn" id="o2_ventilador"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/plataforma_movel.tscn" id="o3_plataforma_movel"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/agua.tscn" id="o4_agua"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/agua_funda.tscn" id="o5_agua_funda"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/bandeira.tscn" id="o6_bandeira"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/espinho.tscn" id="o7_espinho"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/plataforma_cai.tscn" id="o8_plataforma_cai"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/caixa.tscn" id="o9_caixa"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/peca_nave.tscn" id="o10_peca_nave"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/gangorra.tscn" id="o11_gangorra"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/alavanca.tscn" id="o12_alavanca"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/porta_saida.tscn" id="o13_porta_saida"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/estrela.tscn" id="o14_estrela"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/pipo.tscn" id="j1_pipo"]
+[ext_resource type="PackedScene" path="res://cenas/objetos/glinda.tscn" id="j2_glinda"]
+[ext_resource type="Script" path="res://scripts/camera_dupla.gd" id="c_camera"]
+[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="h_hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene/nave_quebrada.png" id="t0"]
+
+[sub_resource type="RectangleShape2D" id="limite_esquerda"]
+size = Vector2(18, 576)
+
+[sub_resource type="RectangleShape2D" id="limite_direita"]
+size = Vector2(18, 576)
+
+[node name="Fase7" type="Node2D"]
+script = ExtResource("1_fase")
+nome_fase = "Fase 7 - A grande jornada"
+licao = "Vocês conseguiram! Cada um usou o seu talento, um ajudou o outro e ninguém ficou para trás. Juntos somos mais fortes!"
+dica_inicial = "Última fase! Usem tudo o que aprenderam. A nave está esperando por vocês!"
+tamanho_em_tiles = Vector2i(96, 20)
+
+[node name="FundoCeu" parent="." instance=ExtResource("2_ceu")]
+
+[node name="Decoracao" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAFAA8AIQAAAAAAAAAbAA8AIgAAAAAAAAAvAA8AIQAAAAAAAABIAA4AIgAAAAAAAABVAA4AIQAAAAAAAAA=")
+tile_set = ExtResource("3_tiles")
+collision_enabled = false
+
+[node name="Terreno" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAABAABgAAAAAAAAAAABEAGgAAAAAAAAAAABIAGgAAAAAAAAAAABMAGgAAAAAAAAABABAABgAAAAAAAAABABEAGgAAAAAAAAABABIAGgAAAAAAAAABABMAGgAAAAAAAAACABAABgAAAAAAAAACABEAGgAAAAAAAAACABIAGgAAAAAAAAACABMAGgAAAAAAAAADABAABgAAAAAAAAADABEAGgAAAAAAAAADABIAGgAAAAAAAAADABMAGgAAAAAAAAAEABAABgAAAAAAAAAEABEAGgAAAAAAAAAEABIAGgAAAAAAAAAEABMAGgAAAAAAAAAFABAABgAAAAAAAAAFABEAGgAAAAAAAAAFABIAGgAAAAAAAAAFABMAGgAAAAAAAAAGABAABgAAAAAAAAAGABEAGgAAAAAAAAAGABIAGgAAAAAAAAAGABMAGgAAAAAAAAAHABAABgAAAAAAAAAHABEAGgAAAAAAAAAHABIAGgAAAAAAAAAHABMAGgAAAAAAAAAIABAABgAAAAAAAAAIABEAGgAAAAAAAAAIABIAGgAAAAAAAAAIABMAGgAAAAAAAAAJABAABgAAAAAAAAAJABEAGgAAAAAAAAAJABIAGgAAAAAAAAAJABMAGgAAAAAAAAAKABAABgAAAAAAAAAKABEAGgAAAAAAAAAKABIAGgAAAAAAAAAKABMAGgAAAAAAAAALABAABgAAAAAAAAALABEAGgAAAAAAAAALABIAGgAAAAAAAAALABMAGgAAAAAAAAAMAAAABAAAAAAAAAAMAAEAGAAAAAAAAAAMAAIAGAAAAAAAAAAMAAMAGAAAAAAAAAAMAAQAGAAAAAAAAAAMAAUAGAAAAAAAAAAMAAYAGAAAAAAAAAAMAAcAGAAAAAAAAAAMAAgAGAAAAAAAAAAMAAkAGAAAAAAAAAAMAAoAGAAAAAAAAAAMAAsAGAAAAAAAAAAMAAwAHAAAAAAAAAAMABAABgAAAAAAAAAMABEAGgAAAAAAAAAMABIAGgAAAAAAAAAMABMAGgAAAAAAAAANABAABgAAAAAAAAANABEAGgAAAAAAAAANABIAGgAAAAAAAAANABMAGgAAAAAAAAAOABAABgAAAAAAAAAOABEAGgAAAAAAAAAOABIAGgAAAAAAAAAOABMAGgAAAAAAAAAPABAABgAAAAAAAAAPABEAGgAAAAAAAAAPABIAGgAAAAAAAAAPABMAGgAAAAAAAAAQABAABgAAAAAAAAAQABEAGgAAAAAAAAAQABIAGgAAAAAAAAAQABMAGgAAAAAAAAARABAABgAAAAAAAAARABEAGgAAAAAAAAARABIAGgAAAAAAAAARABMAGgAAAAAAAAASABAABgAAAAAAAAASABEAGgAAAAAAAAASABIAGgAAAAAAAAASABMAGgAAAAAAAAATABAABgAAAAAAAAATABEAGgAAAAAAAAATABIAGgAAAAAAAAATABMAGgAAAAAAAAAUABAABgAAAAAAAAAUABEAGgAAAAAAAAAUABIAGgAAAAAAAAAUABMAGgAAAAAAAAAVABAABgAAAAAAAAAVABEAGgAAAAAAAAAVABIAGgAAAAAAAAAVABMAGgAAAAAAAAAWAAkABQAAAAAAAAAWAAoAGQAAAAAAAAAWAAsAGQAAAAAAAAAWAAwAGQAAAAAAAAAWAA0AGQAAAAAAAAAWAA4AGQAAAAAAAAAWAA8AGQAAAAAAAAAWABAAGgAAAAAAAAAWABEAGgAAAAAAAAAWABIAGgAAAAAAAAAWABMAGgAAAAAAAAAXAAkABwAAAAAAAAAXAAoAGwAAAAAAAAAXAAsAGwAAAAAAAAAXAAwAGwAAAAAAAAAXAA0AGwAAAAAAAAAXAA4AGwAAAAAAAAAXAA8AGwAAAAAAAAAXABAAGgAAAAAAAAAXABEAGgAAAAAAAAAXABIAGgAAAAAAAAAXABMAGgAAAAAAAAAYABAABgAAAAAAAAAYABEAGgAAAAAAAAAYABIAGgAAAAAAAAAYABMAGgAAAAAAAAAZABAABgAAAAAAAAAZABEAGgAAAAAAAAAZABIAGgAAAAAAAAAZABMAGgAAAAAAAAAaABAABgAAAAAAAAAaABEAGgAAAAAAAAAaABIAGgAAAAAAAAAaABMAGgAAAAAAAAAbABAABgAAAAAAAAAbABEAGgAAAAAAAAAbABIAGgAAAAAAAAAbABMAGgAAAAAAAAAcABAABgAAAAAAAAAcABEAGgAAAAAAAAAcABIAGgAAAAAAAAAcABMAGgAAAAAAAAAdABAABgAAAAAAAAAdABEAGgAAAAAAAAAdABIAGgAAAAAAAAAdABMAGgAAAAAAAAAeABAABgAAAAAAAAAeABEAGgAAAAAAAAAeABIAGgAAAAAAAAAeABMAGgAAAAAAAAAfABAABgAAAAAAAAAfABEAGgAAAAAAAAAfABIAGgAAAAAAAAAfABMAGgAAAAAAAAAgABAABgAAAAAAAAAgABEAGgAAAAAAAAAgABIAGgAAAAAAAAAgABMAGgAAAAAAAAAhABAABgAAAAAAAAAhABEAGgAAAAAAAAAhABIAGgAAAAAAAAAhABMAGgAAAAAAAAAiABAABgAAAAAAAAAiABEAGgAAAAAAAAAiABIAGgAAAAAAAAAiABMAGgAAAAAAAAAjABAABgAAAAAAAAAjABEAGgAAAAAAAAAjABIAGgAAAAAAAAAjABMAGgAAAAAAAAAkABAABwAAAAAAAAAkABEAGwAAAAAAAAAkABIAGgAAAAAAAAAkABMAGgAAAAAAAAAlABIABgAAAAAAAAAlABMAGgAAAAAAAAAmABIABgAAAAAAAAAmABMAGgAAAAAAAAAnABIABgAAAAAAAAAnABMAGgAAAAAAAAAoABIABgAAAAAAAAAoABMAGgAAAAAAAAApABIABgAAAAAAAAApABMAGgAAAAAAAAAqABIABgAAAAAAAAAqABMAGgAAAAAAAAArABIABgAAAAAAAAArABMAGgAAAAAAAAAsABIABgAAAAAAAAAsABMAGgAAAAAAAAAtABIABgAAAAAAAAAtABMAGgAAAAAAAAAuABAABQAAAAAAAAAuABEAGQAAAAAAAAAuABIAGgAAAAAAAAAuABMAGgAAAAAAAAAvABAABgAAAAAAAAAvABEAGgAAAAAAAAAvABIAGgAAAAAAAAAvABMAGgAAAAAAAAAwABAABgAAAAAAAAAwABEAGgAAAAAAAAAwABIAGgAAAAAAAAAwABMAGgAAAAAAAAAxABAABgAAAAAAAAAxABEAGgAAAAAAAAAxABIAGgAAAAAAAAAxABMAGgAAAAAAAAAyABAABgAAAAAAAAAyABEAGgAAAAAAAAAyABIAGgAAAAAAAAAyABMAGgAAAAAAAAAzABAABgAAAAAAAAAzABEAGgAAAAAAAAAzABIAGgAAAAAAAAAzABMAGgAAAAAAAAA0ABAABgAAAAAAAAA0ABEAGgAAAAAAAAA0ABIAGgAAAAAAAAA0ABMAGgAAAAAAAAA1ABAABgAAAAAAAAA1ABEAGgAAAAAAAAA1ABIAGgAAAAAAAAA1ABMAGgAAAAAAAAA2ABAABgAAAAAAAAA2ABEAGgAAAAAAAAA2ABIAGgAAAAAAAAA2ABMAGgAAAAAAAAA3ABAABgAAAAAAAAA3ABEAGgAAAAAAAAA3ABIAGgAAAAAAAAA3ABMAGgAAAAAAAAA4ABAABgAAAAAAAAA4ABEAGgAAAAAAAAA4ABIAGgAAAAAAAAA4ABMAGgAAAAAAAAA5ABAABgAAAAAAAAA5ABEAGgAAAAAAAAA5ABIAGgAAAAAAAAA5ABMAGgAAAAAAAAA6ABAABgAAAAAAAAA6ABEAGgAAAAAAAAA6ABIAGgAAAAAAAAA6ABMAGgAAAAAAAAA7ABAABgAAAAAAAAA7ABEAGgAAAAAAAAA7ABIAGgAAAAAAAAA7ABMAGgAAAAAAAAA8ABAABgAAAAAAAAA8ABEAGgAAAAAAAAA8ABIAGgAAAAAAAAA8ABMAGgAAAAAAAAA9ABAABgAAAAAAAAA9ABEAGgAAAAAAAAA9ABIAGgAAAAAAAAA9ABMAGgAAAAAAAAA+ABAABgAAAAAAAAA+ABEAGgAAAAAAAAA+ABIAGgAAAAAAAAA+ABMAGgAAAAAAAAA/ABAABgAAAAAAAAA/ABEAGgAAAAAAAAA/ABIAGgAAAAAAAAA/ABMAGgAAAAAAAABAABAABgAAAAAAAABAABEAGgAAAAAAAABAABIAGgAAAAAAAABAABMAGgAAAAAAAABBABAABgAAAAAAAABBABEAGgAAAAAAAABBABIAGgAAAAAAAABBABMAGgAAAAAAAABCABAABgAAAAAAAABCABEAGgAAAAAAAABCABIAGgAAAAAAAABCABMAGgAAAAAAAABDABAABgAAAAAAAABDABEAGgAAAAAAAABDABIAGgAAAAAAAABDABMAGgAAAAAAAABEABAABgAAAAAAAABEABEAGgAAAAAAAABEABIAGgAAAAAAAABEABMAGgAAAAAAAABFABAABgAAAAAAAABFABEAGgAAAAAAAABFABIAGgAAAAAAAABFABMAGgAAAAAAAABGAA8ABQAAAAAAAABGABAAGgAAAAAAAABGABEAGgAAAAAAAABGABIAGgAAAAAAAABGABMAGgAAAAAAAABHAA8ABgAAAAAAAABHABAAGgAAAAAAAABHABEAGgAAAAAAAABHABIAGgAAAAAAAABHABMAGgAAAAAAAABIAA8ABgAAAAAAAABIABAAGgAAAAAAAABIABEAGgAAAAAAAABIABIAGgAAAAAAAABIABMAGgAAAAAAAABJAA8ABgAAAAAAAABJABAAGgAAAAAAAABJABEAGgAAAAAAAABJABIAGgAAAAAAAABJABMAGgAAAAAAAABKAA8ABgAAAAAAAABKABAAGgAAAAAAAABKABEAGgAAAAAAAABKABIAGgAAAAAAAABKABMAGgAAAAAAAABLAA8ABgAAAAAAAABLABAAGgAAAAAAAABLABEAGgAAAAAAAABLABIAGgAAAAAAAABLABMAGgAAAAAAAABMAA8ABgAAAAAAAABMABAAGgAAAAAAAABMABEAGgAAAAAAAABMABIAGgAAAAAAAABMABMAGgAAAAAAAABNAA8ABgAAAAAAAABNABAAGgAAAAAAAABNABEAGgAAAAAAAABNABIAGgAAAAAAAABNABMAGgAAAAAAAABOAAkABQAAAAAAAABOAAoAGQAAAAAAAABOAAsAHQAAAAAAAABOAA8ABgAAAAAAAABOABAAGgAAAAAAAABOABEAGgAAAAAAAABOABIAGgAAAAAAAABOABMAGgAAAAAAAABPAAkABgAAAAAAAABPAAoAGgAAAAAAAABPAAsAHgAAAAAAAABPAA8ABgAAAAAAAABPABAAGgAAAAAAAABPABEAGgAAAAAAAABPABIAGgAAAAAAAABPABMAGgAAAAAAAABQAAkABwAAAAAAAABQAAoAGwAAAAAAAABQAAsAHwAAAAAAAABQAA8ABgAAAAAAAABQABAAGgAAAAAAAABQABEAGgAAAAAAAABQABIAGgAAAAAAAABQABMAGgAAAAAAAABRAA8ABgAAAAAAAABRABAAGgAAAAAAAABRABEAGgAAAAAAAABRABIAGgAAAAAAAABRABMAGgAAAAAAAABSAA8ABgAAAAAAAABSABAAGgAAAAAAAABSABEAGgAAAAAAAABSABIAGgAAAAAAAABSABMAGgAAAAAAAABTAA8ABgAAAAAAAABTABAAGgAAAAAAAABTABEAGgAAAAAAAABTABIAGgAAAAAAAABTABMAGgAAAAAAAABUAA8ABgAAAAAAAABUABAAGgAAAAAAAABUABEAGgAAAAAAAABUABIAGgAAAAAAAABUABMAGgAAAAAAAABVAA8ABgAAAAAAAABVABAAGgAAAAAAAABVABEAGgAAAAAAAABVABIAGgAAAAAAAABVABMAGgAAAAAAAABWAA8ABgAAAAAAAABWABAAGgAAAAAAAABWABEAGgAAAAAAAABWABIAGgAAAAAAAABWABMAGgAAAAAAAABXAA8ABgAAAAAAAABXABAAGgAAAAAAAABXABEAGgAAAAAAAABXABIAGgAAAAAAAABXABMAGgAAAAAAAABYAA8ABgAAAAAAAABYABAAGgAAAAAAAABYABEAGgAAAAAAAABYABIAGgAAAAAAAABYABMAGgAAAAAAAABZAA8ABgAAAAAAAABZABAAGgAAAAAAAABZABEAGgAAAAAAAABZABIAGgAAAAAAAABZABMAGgAAAAAAAABaAA8ABgAAAAAAAABaABAAGgAAAAAAAABaABEAGgAAAAAAAABaABIAGgAAAAAAAABaABMAGgAAAAAAAABbAA8ABgAAAAAAAABbABAAGgAAAAAAAABbABEAGgAAAAAAAABbABIAGgAAAAAAAABbABMAGgAAAAAAAABcAA8ABgAAAAAAAABcABAAGgAAAAAAAABcABEAGgAAAAAAAABcABIAGgAAAAAAAABcABMAGgAAAAAAAABdAA8ABgAAAAAAAABdABAAGgAAAAAAAABdABEAGgAAAAAAAABdABIAGgAAAAAAAABdABMAGgAAAAAAAABeAA8ABgAAAAAAAABeABAAGgAAAAAAAABeABEAGgAAAAAAAABeABIAGgAAAAAAAABeABMAGgAAAAAAAABfAA8ABgAAAAAAAABfABAAGgAAAAAAAABfABEAGgAAAAAAAABfABIAGgAAAAAAAABfABMAGgAAAAAAAAA=")
+tile_set = ExtResource("3_tiles")
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Esquerda" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-9, 72)
+shape = SubResource("limite_esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Limites"]
+position = Vector2(1737, 72)
+shape = SubResource("limite_direita")
+
+[node name="Objetos" type="Node2D" parent="."]
+
+[node name="NaveQuebrada" type="Sprite2D" parent="Objetos"]
+position = Vector2(1665.0, 254.0)
+texture = ExtResource("t0")
+
+[node name="Agua" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(675.0, 306.0)
+
+[node name="AguaFunda" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(675.0, 324.0)
+
+[node name="Agua2" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(693.0, 306.0)
+
+[node name="AguaFunda2" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(693.0, 324.0)
+
+[node name="Agua3" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(711.0, 306.0)
+
+[node name="AguaFunda3" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(711.0, 324.0)
+
+[node name="Agua4" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(729.0, 306.0)
+
+[node name="AguaFunda4" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(729.0, 324.0)
+
+[node name="Agua5" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(747.0, 306.0)
+
+[node name="AguaFunda5" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(747.0, 324.0)
+
+[node name="Agua6" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(765.0, 306.0)
+
+[node name="AguaFunda6" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(765.0, 324.0)
+
+[node name="Agua7" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(783.0, 306.0)
+
+[node name="AguaFunda7" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(783.0, 324.0)
+
+[node name="Agua8" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(801.0, 306.0)
+
+[node name="AguaFunda8" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(801.0, 324.0)
+
+[node name="Agua9" parent="Objetos" instance=ExtResource("o4_agua")]
+position = Vector2(819.0, 306.0)
+
+[node name="AguaFunda9" parent="Objetos" instance=ExtResource("o5_agua_funda")]
+position = Vector2(819.0, 324.0)
+
+[node name="BotaoPressao" parent="Objetos" instance=ExtResource("o0_botao_pressao")]
+position = Vector2(171.0, 288.0)
+canal = 1
+
+[node name="Portao" parent="Objetos" instance=ExtResource("o1_portao")]
+position = Vector2(225.0, 288.0)
+canal = 1
+
+[node name="BotaoPressao2" parent="Objetos" instance=ExtResource("o0_botao_pressao")]
+position = Vector2(279.0, 288.0)
+canal = 1
+
+[node name="Ventilador" parent="Objetos" instance=ExtResource("o2_ventilador")]
+position = Vector2(369.0, 288.0)
+canal = 0
+altura_tiles = 8
+
+[node name="Ventilador2" parent="Objetos" instance=ExtResource("o2_ventilador")]
+position = Vector2(459.0, 288.0)
+canal = 0
+altura_tiles = 8
+
+[node name="BotaoPressao3" parent="Objetos" instance=ExtResource("o0_botao_pressao")]
+position = Vector2(603.0, 288.0)
+canal = 4
+
+[node name="PlataformaMovel" parent="Objetos" instance=ExtResource("o3_plataforma_movel")]
+position = Vector2(666.0, 288.0)
+canal = 4
+deslocamento = Vector2(126.0, 0.0)
+velocidade = 50.0
+
+[node name="BotaoPressao4" parent="Objetos" instance=ExtResource("o0_botao_pressao")]
+position = Vector2(891.0, 288.0)
+canal = 4
+
+[node name="Bandeira" parent="Objetos" instance=ExtResource("o6_bandeira")]
+position = Vector2(927.0, 288.0)
+
+[node name="Espinho" parent="Objetos" instance=ExtResource("o7_espinho")]
+position = Vector2(963.0, 288.0)
+
+[node name="Espinho2" parent="Objetos" instance=ExtResource("o7_espinho")]
+position = Vector2(981.0, 288.0)
+
+[node name="Espinho3" parent="Objetos" instance=ExtResource("o7_espinho")]
+position = Vector2(999.0, 288.0)
+
+[node name="Espinho4" parent="Objetos" instance=ExtResource("o7_espinho")]
+position = Vector2(1017.0, 288.0)
+
+[node name="Espinho5" parent="Objetos" instance=ExtResource("o7_espinho")]
+position = Vector2(1035.0, 288.0)
+
+[node name="Espinho6" parent="Objetos" instance=ExtResource("o7_espinho")]
+position = Vector2(1053.0, 288.0)
+
+[node name="Espinho7" parent="Objetos" instance=ExtResource("o7_espinho")]
+position = Vector2(1071.0, 288.0)
+
+[node name="Espinho8" parent="Objetos" instance=ExtResource("o7_espinho")]
+position = Vector2(1089.0, 288.0)
+
+[node name="PlataformaCai" parent="Objetos" instance=ExtResource("o8_plataforma_cai")]
+position = Vector2(972.0, 270.0)
+
+[node name="PlataformaCai2" parent="Objetos" instance=ExtResource("o8_plataforma_cai")]
+position = Vector2(1026.0, 270.0)
+
+[node name="PlataformaCai3" parent="Objetos" instance=ExtResource("o8_plataforma_cai")]
+position = Vector2(1080.0, 270.0)
+
+[node name="Bandeira2" parent="Objetos" instance=ExtResource("o6_bandeira")]
+position = Vector2(1125.0, 288.0)
+
+[node name="Caixa" parent="Objetos" instance=ExtResource("o9_caixa")]
+position = Vector2(1161.0, 288.0)
+
+[node name="PecaNave" parent="Objetos" instance=ExtResource("o10_peca_nave")]
+position = Vector2(1215.0, 154.0)
+
+[node name="Gangorra" parent="Objetos" instance=ExtResource("o11_gangorra")]
+position = Vector2(1359.0, 270.0)
+
+[node name="Portao2" parent="Objetos" instance=ExtResource("o1_portao")]
+position = Vector2(1431.0, 270.0)
+canal = 2
+
+[node name="Alavanca" parent="Objetos" instance=ExtResource("o12_alavanca")]
+position = Vector2(1449.0, 162.0)
+canal = 2
+
+[node name="PortaSaida" parent="Objetos" instance=ExtResource("o13_porta_saida")]
+position = Vector2(1593.0, 270.0)
+
+[node name="Estrela" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(63.0, 276.0)
+
+[node name="Estrela2" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(117.0, 276.0)
+
+[node name="Estrela3" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(261.0, 276.0)
+
+[node name="Estrela4" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(315.0, 276.0)
+
+[node name="Estrela5" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(369.0, 258.0)
+
+[node name="Estrela6" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(369.0, 228.0)
+
+[node name="Estrela7" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(369.0, 198.0)
+
+[node name="Estrela8" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(369.0, 168.0)
+
+[node name="Estrela9" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(405.0, 140.0)
+
+[node name="Estrela10" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(423.0, 140.0)
+
+[node name="Estrela11" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(459.0, 276.0)
+
+[node name="Estrela12" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(513.0, 276.0)
+
+[node name="Estrela13" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(567.0, 276.0)
+
+[node name="Estrela14" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(693.0, 276.0)
+
+[node name="Estrela15" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(747.0, 276.0)
+
+[node name="Estrela16" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(801.0, 276.0)
+
+[node name="Estrela17" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(981.0, 256.0)
+
+[node name="Estrela18" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1035.0, 256.0)
+
+[node name="Estrela19" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1089.0, 256.0)
+
+[node name="Estrela20" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1215.0, 228.0)
+
+[node name="Estrela21" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1215.0, 198.0)
+
+[node name="Estrela22" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1215.0, 176.0)
+
+[node name="Estrela23" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1374.0, 210.0)
+
+[node name="Estrela24" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1386.0, 178.0)
+
+[node name="Estrela25" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1400.0, 152.0)
+
+[node name="Estrela26" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1485.0, 258.0)
+
+[node name="Estrela27" parent="Objetos" instance=ExtResource("o14_estrela")]
+position = Vector2(1539.0, 258.0)
+
+[node name="Jogadores" type="Node2D" parent="."]
+
+[node name="Pipo" parent="Jogadores" instance=ExtResource("j1_pipo")]
+position = Vector2(63, 288)
+
+[node name="Glinda" parent="Jogadores" instance=ExtResource("j2_glinda")]
+position = Vector2(99, 288)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("c_camera")
+
+[node name="HUD" parent="." instance=ExtResource("h_hud")]

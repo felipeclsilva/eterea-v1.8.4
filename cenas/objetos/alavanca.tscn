@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/alavanca.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/alavanca_esquerda.png" id="spr_alavanca_esquerda"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(26, 22)
+
+[node name="Alavanca" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -9)
+texture = ExtResource("spr_alavanca_esquerda")
+
+[node name="Luz" type="Polygon2D" parent="."]
+color = Color(1, 0.62, 0.25, 1)
+polygon = PackedVector2Array(-8, -2, 8, -2, 8, 0, -8, 0)
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("forma")
