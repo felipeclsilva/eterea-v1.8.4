@@ -1,3 +1,5 @@
+![capa-eterea](capa-eterea.png)
+
 # Etérea
 
 Etérea é um jogo educativo cooperativo de plataforma 2D para duas pessoas no mesmo teclado. Desenvolvido em GDScript com Godot, foi pensado para crianças de 8 e 9 anos e aborda amizade, comunicação, paciência e cooperação.
